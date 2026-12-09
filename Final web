@@ -1,0 +1,4223 @@
+/**
+ * Axis3D Geometry — Interactive 3D Coordinate Geometry Engine & UI Controller
+ * Zero external dependencies: custom high-DPI 3D projection & shading renderer.
+ */
+
+(() => {
+  "use strict";
+
+  // =========================================================================
+  // 0. MULTILINGUAL TRANSLATIONS (English, हिंदी, मराठी)
+  // =========================================================================
+
+  let currentLang = "en";
+
+  const TRANSLATIONS = {
+    en: {
+      topbarCredit: "Project by Arya Kaithal & Yash Telgave",
+      brandSub: "Geometry",
+      navVision: "Our Vision",
+      navLab: "3D Lab",
+      navFormulas: "Formulas",
+      navPractice: "Practice",
+      navRating: "Rate & Credits",
+      navCta: "Launch 3D Sandbox",
+      heroBadge: "Spatial Analytics",
+      heroTitle1: "MASTER",
+      heroTitle2: "3D SPACE",
+      heroTitle3: "NOW",
+      heroDesc: "Axis3D delivers intuitive interactive coordinate models and precision analytical geometry tools, connecting you to vectors, planes, and spatial surfaces.",
+      heroCta: "Discover Formulas",
+      dragOrbit: "Drag to orbit",
+      chipOctantsTitle: "8 Zones",
+      chipOctantsSub: "Spatial Octants",
+      chipAxisTitle: "3-Axis",
+      chipAxisSub: "X, Y, Z Precision",
+      bentoAtlas: "ATLAS",
+      bentoTheorems: "Core Theorems",
+      bentoLabTitle: "3D Lab",
+      bentoLabSub: "Live Plotter",
+      bentoProofs: "Vector Proofs",
+      bentoMesh: "Interactive Mesh",
+      cardVectors: "Vectors & Planes",
+      cardDistance: "Distance &<br />Lines",
+      cardSpheres: "Spheres &<br />Octants",
+      cardPlanes: "Planes &<br />Angles",
+      conceptsBadge: "Foundation of 3D Space",
+      conceptsTitle: "How Three Axes Define Every Point",
+      conceptsSub: "Three mutually perpendicular axes — X (width), Y (height), and Z (depth) — meet at the origin O(0, 0, 0) and divide space into eight distinct octants.",
+      labBadge: "Interactive 3D Lab",
+      labTitle: "Visualize & Compute in Real Time",
+      tabVectors: "Vectors & Points",
+      tabDistance: "Distance & Lines",
+      tabPlanes: "Planes & Angles",
+      tabSphere: "Spheres & Octants",
+      axisX: "X-Axis",
+      axisY: "Y-Axis",
+      axisZ: "Z-Axis",
+      resetView: "Reset View",
+      autoRotateOn: "Auto-Rotate: On",
+      autoRotateOff: "Auto-Rotate: Off",
+      gestureTip: "Drag to orbit • Scroll or pinch to zoom",
+      formulasBadge: "Analytical Reference",
+      formulasTitle: "Essential 3D Coordinate Formulas",
+      formulasSub: "Every core theorem from Euclidean distance to plane intersections, formatted for quick mastery on desktop and mobile.",
+      f1Tag: "Distance",
+      f1Title: "Distance Between Two Points",
+      f1Desc: "Measures the straight-line Euclidean length between P(x₁, y₁, z₁) and Q(x₂, y₂, z₂) across all three spatial dimensions.",
+      f2Tag: "Division",
+      f2Title: "Section & Midpoint Formula",
+      f2Desc: "Finds point R dividing segment PQ internally in ratio m : n. When m = n = 1, it yields the midpoint M.",
+      f3Tag: "Orientation",
+      f3Title: "Direction Cosines & Identity",
+      f3Desc: "Cosines of angles made by a directed vector with +X, +Y, and +Z axes uniquely specify its 3D direction.",
+      f4Tag: "Lines",
+      f4Title: "Symmetric Line Equation",
+      f4Desc: "Defines a 3D line passing through (x₁, y₁, z₁) parallel to direction ratios ⟨a, b, c⟩.",
+      f5Tag: "Planes",
+      f5Title: "General Equation of a Plane",
+      f5Desc: 'Represents a flat 2D surface in 3D space whose normal vector is <span class="vec-sym">n</span> = A<span class="vec-hat">i</span> + B<span class="vec-hat">j</span> + C<span class="vec-hat">k</span>.',
+      f6Tag: "Spheres",
+      f6Title: "Standard Equation of a Sphere",
+      f6Desc: "Locus of all points in 3D space at fixed radius r from center C(h, k, l).",
+      quizBadge: "Quick Check",
+      quizTitle: "Test Your 3D Intuition",
+      quizSub: "Solve bite-sized coordinate geometry problems to sharpen your spatial reasoning.",
+      quizScoreLabel: "Score",
+      ratingBadge: "Community Feedback",
+      ratingTitle: "Rate This 3D Geometry Project",
+      ratingSub: "Tap a star to share your 5-star rating for this interactive learning experience.",
+      ratingPlaceholder: "Optional quick feedback...",
+      ratingSubmit: "Submit Rating",
+      ratingCount: "Based on {n} ratings",
+      ratingNeedStar: "Please select 1 to 5 stars first.",
+      ratingThanks: "Thank you for your {s}-star rating!",
+      creditsBadge: "Project Credits",
+      creditsTitle: "Built & Hosted With Precision",
+      creditProjectMode: "Project Made By",
+      creditCreators: "Creators",
+      creditHoster: "Hosted By (Hoster)",
+      creditsNote: "Available in English, हिंदी (Hindi), and मराठी (Marathi) for desktop and mobile learners.",
+      footerCredit: "Project made by Arya Kaithal & Yash Telgave • Hosted by Arya Kaithal",
+      footerHome: "Home",
+      footerOctants: "Octants",
+      ctrlVecTitle: "Position Vector P(x, y, z)",
+      ctrlDistTitle: "Points A & B + Section Ratio m:n",
+      ctrlPlaneTitle: "Plane Equation: Ax + By + Cz = D",
+      ctrlSphereTitle: "Sphere Center C(h, k, l) & Radius r",
+      lblX: "X Coord",
+      lblY: "Y Coord",
+      lblZ: "Z Coord",
+      lblCoeffA: "Coeff A",
+      lblCoeffB: "Coeff B",
+      lblCoeffC: "Coeff C",
+      lblConstD: "Const D",
+      lblCenterH: "Center h",
+      lblCenterK: "Center k",
+      lblCenterL: "Center l",
+      lblRadius: "Radius r",
+      lblRatioM: "Ratio m",
+      lblRatioN: "Ratio n",
+      roVectorOP: "Vector OP",
+      roMagnitude: "Magnitude |OP|",
+      roDirCosines: "Direction Cosines (l, m, n)",
+      roRegion: "Spatial Region",
+      roEuclidDist: "Euclidean Distance",
+      roDirRatios: "Direction Ratios",
+      roSectionPt: "Section Point R",
+      roNormalVec: 'Normal Vector <span class="vec-sym">n</span>',
+      roOriginDist: "Distance from Origin",
+      roIntercepts: "Axis Intercepts (x, y, z)",
+      roSurfArea: "Surface Area (4πr²)",
+      roVolume: "Volume (4/3 πr³)",
+      roCartesian: "Cartesian Equation",
+      units: "units",
+      sqUnits: "sq u",
+      cuUnits: "cu u",
+      undef: "Undefined",
+      onAxis: "On Axis / Coordinate Plane",
+      qProgress: "Question {i} of {t}",
+      qNext: "Next Question",
+      qRestart: "Restart Quiz",
+      qCorrect: "Correct!",
+      qWrong: "Not quite.",
+      octantLabel: "Octant",
+      octantDescs: [
+        "All three coordinates positive.",
+        "Negative X, positive Y and Z.",
+        "Negative X & Y, positive Z.",
+        "Positive X & Z, negative Y.",
+        "Positive X & Y, negative Z.",
+        "Negative X & Z, positive Y.",
+        "All three coordinates negative.",
+        "Positive X, negative Y and Z.",
+      ],
+      quizItems: [
+        {
+          q: "Which octant contains the point P(−4, 2, −5)?",
+          options: ["Octant II", "Octant VI", "Octant VII", "Octant IV"],
+          answer: 1,
+          explain: "Since x < 0, y > 0, and z < 0, the signs are (−, +, −), which is Octant VI.",
+        },
+        {
+          q: "What is the Euclidean distance from O(0, 0, 0) to P(2, 3, 6)?",
+          options: ["6 units", "7 units", "9 units", "11 units"],
+          answer: 1,
+          explain: "d = √(2² + 3² + 6²) = √(4 + 9 + 36) = √49 = 7 units.",
+        },
+        {
+          q: "If a line has direction cosines (l, m, n), what is the value of l² + m² + n²?",
+          options: ["0", "1", "2", "3"],
+          answer: 1,
+          explain: "Direction cosines satisfy the fundamental unit-vector identity l² + m² + n² = 1.",
+        },
+        {
+          q: "What is a normal vector to the plane 3x − 4y + 5z = 12?",
+          options: ["⟨3, −4, 5⟩", "⟨3, 4, 12⟩", "⟨−4, 5, 12⟩", "⟨1, 1, 1⟩"],
+          answer: 0,
+          explain: "For Ax + By + Cz = D, the normal vector coefficients are directly ⟨A, B, C⟩ = ⟨3, −4, 5⟩.",
+        },
+      ],
+    },
+    hi: {
+      topbarCredit: "प्रोजेक्ट निर्माता: आर्य कैथल और यश तेलगवे",
+      brandSub: "ज्यामिति",
+      navVision: "हमारा दृष्टिकोण",
+      navLab: "3D लैब",
+      navFormulas: "सूत्र",
+      navPractice: "अभ्यास",
+      navRating: "रेटिंग व श्रेय",
+      navCta: "3D सैंडबॉक्स खोलें",
+      heroBadge: "त्रि-आयामी विश्लेषण",
+      heroTitle1: "सीखें",
+      heroTitle2: "3D स्पेस",
+      heroTitle3: "अभी",
+      heroDesc: "Axis3D आपको इंटरैक्टिव 3D निर्देशांक मॉडल और सटीक विश्लेषणात्मक ज्यामिति टूल देता है, जिससे सदिश, समतल और पृष्ठ आसानी से समझ आते हैं।",
+      heroCta: "सूत्र देखें",
+      dragOrbit: "घुमाने के लिए खींचें",
+      chipOctantsTitle: "8 अष्टांश",
+      chipOctantsSub: "स्पेशल ऑक्टेंट्स",
+      chipAxisTitle: "3-अक्ष",
+      chipAxisSub: "X, Y, Z सटीकता",
+      bentoAtlas: "एटलस",
+      bentoTheorems: "मुख्य प्रमेय",
+      bentoLabTitle: "3D लैब",
+      bentoLabSub: "लाइव प्लॉटर",
+      bentoProofs: "सदिश प्रमाण",
+      bentoMesh: "इंटरैक्टिव मेश",
+      cardVectors: "सदिश व समतल",
+      cardDistance: "दूरी और<br />रेखाएँ",
+      cardSpheres: "गोले और<br />अष्टांश",
+      cardPlanes: "समतल और<br />कोण",
+      conceptsBadge: "3D स्पेस की नींव",
+      conceptsTitle: "तीन अक्ष हर बिंदु को कैसे परिभाषित करते हैं",
+      conceptsSub: "तीन परस्पर लंबवत अक्ष — X (चौड़ाई), Y (ऊँचाई), और Z (गहराई) — मूल बिंदु O(0, 0, 0) पर मिलते हैं और अंतरिक्ष को आठ अष्टांशों में बाँटते हैं।",
+      labBadge: "इंटरैक्टिव 3D लैब",
+      labTitle: "रीयल टाइम में देखें और गणना करें",
+      tabVectors: "सदिश व बिंदु",
+      tabDistance: "दूरी व रेखाएँ",
+      tabPlanes: "समतल व कोण",
+      tabSphere: "गोले व अष्टांश",
+      axisX: "X-अक्ष",
+      axisY: "Y-अक्ष",
+      axisZ: "Z-अक्ष",
+      resetView: "व्यू रीसेट",
+      autoRotateOn: "ऑटो-रोटेट: चालू",
+      autoRotateOff: "ऑटो-रोटेट: बंद",
+      gestureTip: "घुमाने के लिए खींचें • ज़ूम के लिए स्क्रॉल/बटन दबाएँ",
+      formulasBadge: "विश्लेषणात्मक संदर्भ",
+      formulasTitle: "3D निर्देशांक ज्यामिति के मुख्य सूत्र",
+      formulasSub: "दूरी सूत्र से लेकर समतल समीकरण तक सभी आवश्यक प्रमेय डेस्कटॉप और मोबाइल पर स्पष्ट रूप में।",
+      f1Tag: "दूरी",
+      f1Title: "दो बिंदुओं के बीच की दूरी",
+      f1Desc: "तीनों आयामों में P(x₁, y₁, z₁) और Q(x₂, y₂, z₂) के बीच की सीधी यूक्लिडियन लंबाई मापता है।",
+      f2Tag: "विभाजन",
+      f2Title: "विभाजन व मध्यबिंदु सूत्र",
+      f2Desc: "रेखाखंड PQ को m : n अनुपात में आंतरिक रूप से विभाजित करने वाला बिंदु R ज्ञात करता है।",
+      f3Tag: "दिशा",
+      f3Title: "दिक्-कोज्या और सर्वसमिका",
+      f3Desc: "+X, +Y और +Z अक्षों के साथ बने कोणों की कोज्या सदिश की 3D दिशा बताती है।",
+      f4Tag: "रेखाएँ",
+      f4Title: "रेखा का सममित समीकरण",
+      f4Desc: "बिंदु (x₁, y₁, z₁) से गुजरने वाली और दिक्-अनुपात ⟨a, b, c⟩ के समानांतर 3D रेखा को दर्शाता है।",
+      f5Tag: "समतल",
+      f5Title: "समतल का व्यापक समीकरण",
+      f5Desc: '3D स्पेस में एक समतल को दर्शाता है जिसका अभिलंब सदिश <span class="vec-sym">n</span> = A<span class="vec-hat">i</span> + B<span class="vec-hat">j</span> + C<span class="vec-hat">k</span> है।',
+      f6Tag: "गोला",
+      f6Title: "गोले का मानक समीकरण",
+      f6Desc: "केंद्र C(h, k, l) से निश्चित त्रिज्या r पर स्थित सभी बिंदुओं का बिंदुपथ।",
+      quizBadge: "त्वरित जाँच",
+      quizTitle: "अपनी 3D समझ की परीक्षा लें",
+      quizSub: "अपनी स्थानिक समझ को निखारने के लिए संक्षिप्त निर्देशांक ज्यामिति प्रश्न हल करें।",
+      quizScoreLabel: "अंक",
+      ratingBadge: "समुदाय प्रतिक्रिया",
+      ratingTitle: "इस 3D ज्यामिति प्रोजेक्ट को रेट करें",
+      ratingSub: "इस इंटरैक्टिव प्रोजेक्ट के लिए अपनी 5-स्टार रेटिंग साझा करने के लिए स्टार चुनें।",
+      ratingPlaceholder: "वैकल्पिक टिप्पणी लिखें...",
+      ratingSubmit: "रेटिंग सबमिट करें",
+      ratingCount: "{n} रेटिंग पर आधारित",
+      ratingNeedStar: "कृपया पहले 1 से 5 स्टार चुनें।",
+      ratingThanks: "आपकी {s}-स्टार रेटिंग के लिए धन्यवाद!",
+      creditsBadge: "प्रोजेक्ट श्रेय",
+      creditsTitle: "सटीकता के साथ निर्मित व होस्टेड",
+      creditProjectMode: "प्रोजेक्ट निर्माता",
+      creditCreators: "रचनाकार (Creators)",
+      creditHoster: "होस्टर (Hosted By)",
+      creditsNote: "डेस्कटॉप और मोबाइल शिक्षार्थियों के लिए English, हिंदी और मराठी में उपलब्ध।",
+      footerCredit: "प्रोजेक्ट निर्माता: आर्य कैथल और यश तेलगवे • होस्टर: आर्य कैथल",
+      footerHome: "होम",
+      footerOctants: "अष्टांश",
+      ctrlVecTitle: "स्थिति सदिश P(x, y, z)",
+      ctrlDistTitle: "बिंदु A व B + विभाजन अनुपात m:n",
+      ctrlPlaneTitle: "समतल समीकरण: Ax + By + Cz = D",
+      ctrlSphereTitle: "गोले का केंद्र C(h, k, l) व त्रिज्या r",
+      lblX: "X मान",
+      lblY: "Y मान",
+      lblZ: "Z मान",
+      lblCoeffA: "गुणांक A",
+      lblCoeffB: "गुणांक B",
+      lblCoeffC: "गुणांक C",
+      lblConstD: "अचर D",
+      lblCenterH: "केंद्र h",
+      lblCenterK: "केंद्र k",
+      lblCenterL: "केंद्र l",
+      lblRadius: "त्रिज्या r",
+      lblRatioM: "अनुपात m",
+      lblRatioN: "अनुपात n",
+      roVectorOP: "सदिश OP",
+      roMagnitude: "परिमाण |OP|",
+      roDirCosines: "दिक्-कोज्या (l, m, n)",
+      roRegion: "अष्टांश क्षेत्र",
+      roEuclidDist: "यूक्लिडियन दूरी",
+      roDirRatios: "दिक्-अनुपात",
+      roSectionPt: "विभाजन बिंदु R",
+      roNormalVec: 'अभिलंब सदिश <span class="vec-sym">n</span>',
+      roOriginDist: "मूल बिंदु से दूरी",
+      roIntercepts: "अक्ष अंतःखंड (x, y, z)",
+      roSurfArea: "पृष्ठीय क्षेत्रफल (4πr²)",
+      roVolume: "आयतन (4/3 πr³)",
+      roCartesian: "कार्तीय समीकरण",
+      units: "इकाई",
+      sqUnits: "वर्ग इकाई",
+      cuUnits: "घन इकाई",
+      undef: "अपरिभाषित",
+      onAxis: "अक्ष / निर्देशांक समतल पर",
+      qProgress: "प्रश्न {i} / {t}",
+      qNext: "अगला प्रश्न",
+      qRestart: "क्विज़ फिर से शुरू करें",
+      qCorrect: "सही जवाब!",
+      qWrong: "सही नहीं है।",
+      octantLabel: "अष्टांश",
+      octantDescs: [
+        "तीनों निर्देशांक धनात्मक हैं।",
+        "ऋणात्मक X, धनात्मक Y और Z।",
+        "ऋणात्मक X और Y, धनात्मक Z।",
+        "धनात्मक X और Z, ऋणात्मक Y।",
+        "धनात्मक X और Y, ऋणात्मक Z।",
+        "ऋणात्मक X और Z, धनात्मक Y।",
+        "तीनों निर्देशांक ऋणात्मक हैं।",
+        "धनात्मक X, ऋणात्मक Y और Z।",
+      ],
+      quizItems: [
+        {
+          q: "बिंदु P(−4, 2, −5) किस अष्टांश में स्थित है?",
+          options: ["अष्टांश II", "अष्टांश VI", "अष्टांश VII", "अष्टांश IV"],
+          answer: 1,
+          explain: "चूँकि x < 0, y > 0 और z < 0, चिह्न (−, +, −) हैं, जो अष्टांश VI है।",
+        },
+        {
+          q: "O(0, 0, 0) से P(2, 3, 6) की दूरी कितनी है?",
+          options: ["6 इकाई", "7 इकाई", "9 इकाई", "11 इकाई"],
+          answer: 1,
+          explain: "d = √(2² + 3² + 6²) = √(4 + 9 + 36) = √49 = 7 इकाई।",
+        },
+        {
+          q: "यदि किसी रेखा की दिक्-कोज्या (l, m, n) है, तो l² + m² + n² का मान क्या होगा?",
+          options: ["0", "1", "2", "3"],
+          answer: 1,
+          explain: "दिक्-कोज्या सदैव l² + m² + n² = 1 का पालन करती है।",
+        },
+        {
+          q: "समतल 3x − 4y + 5z = 12 का अभिलंब सदिश क्या है?",
+          options: ["⟨3, −4, 5⟩", "⟨3, 4, 12⟩", "⟨−4, 5, 12⟩", "⟨1, 1, 1⟩"],
+          answer: 0,
+          explain: "Ax + By + Cz = D के लिए अभिलंब सदिश ⟨A, B, C⟩ = ⟨3, −4, 5⟩ होता है।",
+        },
+      ],
+    },
+    mr: {
+      topbarCredit: "प्रकल्प निर्माते: आर्य कैथल आणि यश तेलगवे",
+      brandSub: "भूमिती",
+      navVision: "आमचे ध्येय",
+      navLab: "3D लॅब",
+      navFormulas: "सूत्रे",
+      navPractice: "सराव",
+      navRating: "रेटिंग व श्रेय",
+      navCta: "3D सँडबॉक्स उघडा",
+      heroBadge: "त्रिमितीय विश्लेषण",
+      heroTitle1: "समजून घ्या",
+      heroTitle2: "3D स्पेस",
+      heroTitle3: "आत्ताच",
+      heroDesc: "Axis3D तुम्हाला इंटरअॅक्टिव्ह 3D निर्देशक मॉडेल्स आणि अचूक विश्लेषणात्मक भूमिती साधने देते, ज्यामुळे सदिश, प्रतल आणि पृष्ठभाग सहज समजतात.",
+      heroCta: "सूत्रे पहा",
+      dragOrbit: "फिरवण्यासाठी ड्रॅग करा",
+      chipOctantsTitle: "8 अष्टांश",
+      chipOctantsSub: "स्पेशल ऑक्टंट्स",
+      chipAxisTitle: "3-अक्ष",
+      chipAxisSub: "X, Y, Z अचूकता",
+      bentoAtlas: "अॅटलस",
+      bentoTheorems: "मुख्य प्रमेये",
+      bentoLabTitle: "3D लॅब",
+      bentoLabSub: "लाइव्ह प्लॉटर",
+      bentoProofs: "सदिश सिद्धता",
+      bentoMesh: "इंटरअॅक्टिव्ह मेश",
+      cardVectors: "सदिश व प्रतल",
+      cardDistance: "अंतर आणि<br />रेषा",
+      cardSpheres: "गोल आणि<br />अष्टांश",
+      cardPlanes: "प्रतल आणि<br />कोन",
+      conceptsBadge: "3D अवकाशाचा पाया",
+      conceptsTitle: "तीन अक्ष प्रत्येक बिंदू कसा ठरवतात",
+      conceptsSub: "तीन परस्पर लंब अक्ष — X (रुंदी), Y (उंची), आणि Z (खोली) — आरंभबिंदू O(0, 0, 0) येथे मिळतात आणि अवकाशाचे आठ अष्टांशांत विभाजन करतात.",
+      labBadge: "इंटरअॅक्टिव्ह 3D लॅब",
+      labTitle: "रिअल टाइममध्ये पहा आणि मोजा",
+      tabVectors: "सदिश व बिंदू",
+      tabDistance: "अंतर व रेषा",
+      tabPlanes: "प्रतल व कोन",
+      tabSphere: "गोल व अष्टांश",
+      axisX: "X-अक्ष",
+      axisY: "Y-अक्ष",
+      axisZ: "Z-अक्ष",
+      resetView: "व्ह्यू रीसेट",
+      autoRotateOn: "ऑटो-रोटेट: चालू",
+      autoRotateOff: "ऑटो-रोटेट: बंद",
+      gestureTip: "फिरवण्यासाठी ड्रॅग करा • झूमसाठी स्क्रोल/बटण वापरा",
+      formulasBadge: "विश्लेषणात्मक संदर्भ",
+      formulasTitle: "3D निर्देशक भूमितीची महत्त्वाची सूत्रे",
+      formulasSub: "अंतर सूत्रापासून प्रतल समीकरणापर्यंत सर्व आवश्यक प्रमेये डेस्कटॉप आणि मोबाइलवर सोप्या स्वरूपात.",
+      f1Tag: "अंतर",
+      f1Title: "दोन बिंदूंमधील अंतर",
+      f1Desc: "तीनही परिमाणांमध्ये P(x₁, y₁, z₁) आणि Q(x₂, y₂, z₂) मधील सरळ रेषेतील अंतर मोजते.",
+      f2Tag: "विभाजन",
+      f2Title: "विभाजन व मध्यबिंदू सूत्र",
+      f2Desc: "रेषाखंड PQ ला m : n गुणोत्तरात अंतर्गत विभाजन करणारा बिंदू R शोधते.",
+      f3Tag: "दिशा",
+      f3Title: "दिशा कोसाइन आणि नित्यसमीकरण",
+      f3Desc: "+X, +Y आणि +Z अक्षांशी सदिशाने केलेल्या कोनांचे कोसाइन त्याची 3D दिशा ठरवतात.",
+      f4Tag: "रेषा",
+      f4Title: "रेषेचे सममित समीकरण",
+      f4Desc: "बिंदू (x₁, y₁, z₁) मधून जाणारी आणि दिशा गुणोत्तर ⟨a, b, c⟩ ला समांतर 3D रेषा दर्शवते.",
+      f5Tag: "प्रतल",
+      f5Title: "प्रतलाचे सामान्य समीकरण",
+      f5Desc: '3D अवकाशातील सपाट प्रतल दर्शवते ज्याचा लंब सदिश <span class="vec-sym">n</span> = A<span class="vec-hat">i</span> + B<span class="vec-hat">j</span> + C<span class="vec-hat">k</span> आहे.',
+      f6Tag: "गोल",
+      f6Title: "गोलाचे प्रमाणित समीकरण",
+      f6Desc: "केंद्र C(h, k, l) पासून ठराविक त्रिज्या r अंतरावरील सर्व बिंदूंचा बिंदुपथ.",
+      quizBadge: "जलद चाचणी",
+      quizTitle: "तुमची 3D समज तपासा",
+      quizSub: "तुमचे अवकाशीय ज्ञान तपासण्यासाठी छोटे निर्देशक भूमिती प्रश्न सोडवा.",
+      quizScoreLabel: "गुण",
+      ratingBadge: "समुदाय अभिप्राय",
+      ratingTitle: "या 3D भूमिती प्रकल्पाला रेट करा",
+      ratingSub: "या इंटरअॅक्टिव्ह प्रकल्पासाठी तुमचे 5-स्टार रेटिंग देण्यासाठी स्टार निवडा.",
+      ratingPlaceholder: "ऐच्छिक प्रतिक्रिया लिहा...",
+      ratingSubmit: "रेटिंग सबमिट करा",
+      ratingCount: "{n} रेटिंग्जवर आधारित",
+      ratingNeedStar: "कृपया आधी 1 ते 5 स्टार निवडा.",
+      ratingThanks: "तुमच्या {s}-स्टार रेटिंगबद्दल धन्यवाद!",
+      creditsBadge: "प्रकल्प श्रेय",
+      creditsTitle: "अचूकतेने निर्मित व होस्ट केलेले",
+      creditProjectMode: "प्रकल्प निर्माते",
+      creditCreators: "निर्माते (Creators)",
+      creditHoster: "होस्टर (Hosted By)",
+      creditsNote: "डेस्कटॉप आणि मोबाइल विद्यार्थ्यांसाठी English, हिंदी आणि मराठीमध्ये उपलब्ध.",
+      footerCredit: "प्रकल्प निर्माते: आर्य कैथल आणि यश तेलगवे • होस्टर: आर्य कैथल",
+      footerHome: "मुख्यपृष्ठ",
+      footerOctants: "अष्टांश",
+      ctrlVecTitle: "स्थान सदिश P(x, y, z)",
+      ctrlDistTitle: "बिंदू A व B + गुणोत्तर m:n",
+      ctrlPlaneTitle: "प्रतल समीकरण: Ax + By + Cz = D",
+      ctrlSphereTitle: "गोलाचे केंद्र C(h, k, l) व त्रिज्या r",
+      lblX: "X निर्देशक",
+      lblY: "Y निर्देशक",
+      lblZ: "Z निर्देशक",
+      lblCoeffA: "सहगुणक A",
+      lblCoeffB: "सहगुणक B",
+      lblCoeffC: "सहगुणक C",
+      lblConstD: "स्थिरांक D",
+      lblCenterH: "केंद्र h",
+      lblCenterK: "केंद्र k",
+      lblCenterL: "केंद्र l",
+      lblRadius: "त्रिज्या r",
+      lblRatioM: "गुणोत्तर m",
+      lblRatioN: "गुणोत्तर n",
+      roVectorOP: "सदिश OP",
+      roMagnitude: "परिमाण |OP|",
+      roDirCosines: "दिशा कोसाइन (l, m, n)",
+      roRegion: "अष्टांश विभाग",
+      roEuclidDist: "युक्लिडियन अंतर",
+      roDirRatios: "दिशा गुणोत्तर",
+      roSectionPt: "विभाजन बिंदू R",
+      roNormalVec: 'लंब सदिश <span class="vec-sym">n</span>',
+      roOriginDist: "आरंभबिंदूपासून अंतर",
+      roIntercepts: "अक्ष छेदनबिंदू (x, y, z)",
+      roSurfArea: "पृष्ठफळ (4πr²)",
+      roVolume: "घनफळ (4/3 πr³)",
+      roCartesian: "कार्टेशियन समीकरण",
+      units: "एकक",
+      sqUnits: "चौ. एकक",
+      cuUnits: "घ. एकक",
+      undef: "अपरिभाषित",
+      onAxis: "अक्ष / निर्देशक प्रतलावर",
+      qProgress: "प्रश्न {i} / {t}",
+      qNext: "पुढील प्रश्न",
+      qRestart: "क्विझ पुन्हा सुरू करा",
+      qCorrect: "बरोबर उत्तर!",
+      qWrong: "चूक उत्तर.",
+      octantLabel: "अष्टांश",
+      octantDescs: [
+        "तीनही निर्देशक धन आहेत.",
+        "ऋण X, धन Y आणि Z.",
+        "ऋण X आणि Y, धन Z.",
+        "धन X आणि Z, ऋण Y.",
+        "धन X आणि Y, ऋण Z.",
+        "ऋण X आणि Z, धन Y.",
+        "तीनही निर्देशक ऋण आहेत.",
+        "धन X, ऋण Y आणि Z.",
+      ],
+      quizItems: [
+        {
+          q: "बिंदू P(−4, 2, −5) कोणत्या अष्टांशात येतो?",
+          options: ["अष्टांश II", "अष्टांश VI", "अष्टांश VII", "अष्टांश IV"],
+          answer: 1,
+          explain: "x < 0, y > 0 आणि z < 0 असल्याने चिन्हे (−, +, −) आहेत, म्हणजेच अष्टांश VI.",
+        },
+        {
+          q: "O(0, 0, 0) पासून P(2, 3, 6) पर्यंतचे अंतर किती?",
+          options: ["6 एकक", "7 एकक", "9 एकक", "11 एकक"],
+          answer: 1,
+          explain: "d = √(2² + 3² + 6²) = √(4 + 9 + 36) = √49 = 7 एकक.",
+        },
+        {
+          q: "जर रेषेचे दिशा कोसाइन (l, m, n) असतील, तर l² + m² + n² चे मूल्य किती?",
+          options: ["0", "1", "2", "3"],
+          answer: 1,
+          explain: "दिशा कोसाइन नेहमी l² + m² + n² = 1 या नियमाचे पालन करतात.",
+        },
+        {
+          q: "3x − 4y + 5z = 12 या प्रतलाचा लंब सदिश कोणता?",
+          options: ["⟨3, −4, 5⟩", "⟨3, 4, 12⟩", "⟨−4, 5, 12⟩", "⟨1, 1, 1⟩"],
+          answer: 0,
+          explain: "Ax + By + Cz = D साठी लंब सदिश ⟨A, B, C⟩ = ⟨3, −4, 5⟩ असतो.",
+        },
+      ],
+    },
+  };
+
+  function t(key) {
+    return TRANSLATIONS[currentLang][key] ?? TRANSLATIONS.en[key] ?? key;
+  }
+
+  // =========================================================================
+  // 1. 3D MATH & PROJECTION UTILITIES
+  // =========================================================================
+
+  function rotatePoint(p, yaw, pitch) {
+    // Rotate around Y (yaw) then X (pitch)
+    const cosY = Math.cos(yaw);
+    const sinY = Math.sin(yaw);
+    const x1 = p.x * cosY - p.z * sinY;
+    const z1 = p.x * sinY + p.z * cosY;
+
+    const cosP = Math.cos(pitch);
+    const sinP = Math.sin(pitch);
+    const y2 = p.y * cosP - z1 * sinP;
+    const z2 = p.y * sinP + z1 * cosP;
+
+    return { x: x1, y: y2, z: z2 };
+  }
+
+  function projectPoint(p, cam, cx, cy, scale) {
+    const r = rotatePoint(p, cam.yaw, cam.pitch);
+    const fov = cam.fov || 14;
+    const dist = fov + r.z;
+    const factor = (fov / Math.max(2.2, dist)) * scale;
+    return {
+      x: cx + r.x * factor,
+      y: cy - r.y * factor,
+      z: r.z,
+      scale: factor,
+    };
+  }
+
+  function sizeCanvasToDisplay(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.round(rect.width * dpr));
+    const h = Math.max(1, Math.round(rect.height * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    return { width: rect.width, height: rect.height, dpr };
+  }
+
+  function drawArrowHead(ctx, from, to, color, size = 8) {
+    const angle = Math.atan2(to.y - from.y, to.x - from.x);
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(to.x, to.y);
+    ctx.lineTo(to.x - size * Math.cos(angle - Math.PI / 6), to.y - size * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(to.x - size * Math.cos(angle + Math.PI / 6), to.y - size * Math.sin(angle + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawLine3D(ctx, cam, cx, cy, scale, a, b, color, width = 1.5, dashed = false) {
+    const pa = projectPoint(a, cam, cx, cy, scale);
+    const pb = projectPoint(b, cam, cx, cy, scale);
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = "round";
+    if (dashed) ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(pa.x, pa.y);
+    ctx.lineTo(pb.x, pb.y);
+    ctx.stroke();
+    ctx.restore();
+    return { pa, pb };
+  }
+
+  function drawGlowDot(ctx, pt, radius, coreColor, glowColor) {
+    ctx.save();
+    const g = ctx.createRadialGradient(pt.x, pt.y, 1, pt.x, pt.y, radius * 2.4);
+    g.addColorStop(0, coreColor);
+    g.addColorStop(0.45, glowColor);
+    g.addColorStop(1, "rgba(63, 210, 164, 0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, radius * 2.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = coreColor;
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    ctx.beginPath();
+    ctx.arc(pt.x - radius * 0.28, pt.y - radius * 0.28, radius * 0.32, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawAxes(ctx, cam, cx, cy, scale, extent = 5, labelSize = 11) {
+    // Subtle ground XZ grid
+    for (let i = -extent; i <= extent; i++) {
+      if (i === 0) continue;
+      const alpha = i % 2 === 0 ? 0.14 : 0.07;
+      drawLine3D(ctx, cam, cx, cy, scale, { x: i, y: 0, z: -extent }, { x: i, y: 0, z: extent }, `rgba(40, 121, 192, ${alpha})`, 1);
+      drawLine3D(ctx, cam, cx, cy, scale, { x: -extent, y: 0, z: i }, { x: extent, y: 0, z: i }, `rgba(40, 121, 192, ${alpha})`, 1);
+    }
+
+    const axes = [
+      { neg: { x: -extent, y: 0, z: 0 }, pos: { x: extent, y: 0, z: 0 }, color: "#e11d48", label: "+X" },
+      { neg: { x: 0, y: -extent, z: 0 }, pos: { x: 0, y: extent, z: 0 }, color: "#059669", label: "+Y" },
+      { neg: { x: 0, y: 0, z: -extent }, pos: { x: 0, y: 0, z: extent }, color: "#2879c0", label: "+Z" },
+    ];
+
+    axes.forEach((ax) => {
+      drawLine3D(ctx, cam, cx, cy, scale, ax.neg, { x: 0, y: 0, z: 0 }, "rgba(100, 116, 139, 0.28)", 1.2, true);
+      const { pa, pb } = drawLine3D(ctx, cam, cx, cy, scale, { x: 0, y: 0, z: 0 }, ax.pos, ax.color, 2.1);
+      drawArrowHead(ctx, pa, pb, ax.color, 7);
+
+      const labelPt = projectPoint({ x: ax.pos.x * 1.12, y: ax.pos.y * 1.12, z: ax.pos.z * 1.12 }, cam, cx, cy, scale);
+      ctx.save();
+      ctx.font = `700 ${labelSize}px "JetBrains Mono", monospace`;
+      ctx.fillStyle = ax.color;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(ax.label, labelPt.x, labelPt.y);
+      ctx.restore();
+    });
+  }
+
+  function attachOrbitControls(canvas, camState, onInteract) {
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    canvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+      if (onInteract) onInteract(true);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      camState.yaw += dx * 0.0085;
+      camState.pitch = Math.max(-1.25, Math.min(1.25, camState.pitch + dy * 0.0085));
+    });
+
+    const endDrag = () => {
+      dragging = false;
+      if (onInteract) onInteract(false);
+    };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    canvas.addEventListener(
+      "wheel",
+      (e) => {
+        if (!camState.allowZoom) return;
+        e.preventDefault();
+        camState.zoom = Math.max(0.6, Math.min(1.75, camState.zoom - e.deltaY * 0.0008));
+      },
+      { passive: false }
+    );
+  }
+
+  // =========================================================================
+  // 2. HERO CAPSULE 3D COORDINATE VISUALIZER
+  // =========================================================================
+
+  const heroCanvas = document.getElementById("hero3dCanvas");
+  const heroCam = { yaw: 0.65, pitch: 0.42, fov: 15, zoom: 1, allowZoom: false };
+  let heroDragging = false;
+
+  if (heroCanvas) {
+    attachOrbitControls(heroCanvas, heroCam, (isDown) => {
+      heroDragging = isDown;
+    });
+  }
+
+  function renderHeroCapsule(time) {
+    if (!heroCanvas) return;
+    const { width, height, dpr } = sizeCanvasToDisplay(heroCanvas);
+    const ctx = heroCanvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    if (!heroDragging) {
+      heroCam.yaw += 0.0045;
+    }
+
+    const cx = width / 2;
+    const cy = height * 0.49;
+    const scale = Math.min(width, height) * 0.078;
+
+    drawAxes(ctx, heroCam, cx, cy, scale, 4.4, 11);
+
+    // Highlighted point P(3, 4, 2) with floating crystal plane & projection box
+    const P = { x: 3, y: 4, z: 2 };
+    const pProj = projectPoint(P, heroCam, cx, cy, scale);
+    const originProj = projectPoint({ x: 0, y: 0, z: 0 }, heroCam, cx, cy, scale);
+
+    // Translucent emerald octant plane slice
+    const slicePts = [
+      { x: 0, y: 0, z: 0 },
+      { x: P.x, y: 0, z: 0 },
+      { x: P.x, y: P.y, z: P.z },
+      { x: 0, y: P.y, z: P.z },
+    ].map((pt) => projectPoint(pt, heroCam, cx, cy, scale));
+
+    ctx.save();
+    const grad = ctx.createLinearGradient(slicePts[0].x, slicePts[0].y, slicePts[2].x, slicePts[2].y);
+    grad.addColorStop(0, "rgba(63, 210, 164, 0.24)");
+    grad.addColorStop(1, "rgba(69, 167, 198, 0.34)");
+    ctx.fillStyle = grad;
+    ctx.strokeStyle = "rgba(43, 182, 138, 0.5)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    slicePts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // Orthogonal projection dashed lines
+    drawLine3D(ctx, heroCam, cx, cy, scale, P, { x: P.x, y: 0, z: P.z }, "rgba(40, 121, 192, 0.45)", 1.3, true);
+    drawLine3D(ctx, heroCam, cx, cy, scale, { x: P.x, y: 0, z: P.z }, { x: P.x, y: 0, z: 0 }, "rgba(40, 121, 192, 0.3)", 1.2, true);
+    drawLine3D(ctx, heroCam, cx, cy, scale, { x: P.x, y: 0, z: P.z }, { x: 0, y: 0, z: P.z }, "rgba(40, 121, 192, 0.3)", 1.2, true);
+
+    // Vector arrow OP
+    drawLine3D(ctx, heroCam, cx, cy, scale, { x: 0, y: 0, z: 0 }, P, "#1d8c7f", 2.8);
+    drawArrowHead(ctx, originProj, pProj, "#1d8c7f", 9);
+
+    // Orbiting translucent sphere around P
+    const pulse = 8.5 + Math.sin(time * 0.003) * 1.4;
+    drawGlowDot(ctx, pProj, pulse, "#2bb68a", "rgba(63, 210, 164, 0.48)");
+
+    ctx.save();
+    ctx.font = '700 11px "JetBrains Mono", monospace';
+    ctx.fillStyle = "#1a232e";
+    ctx.fillText("P(3, 4, 2)", pProj.x + 12, pProj.y - 8);
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 3. GLOSSY 3D GLASSMORPHIC MINI ILLUSTRATIONS (Featured + 3 Bottom Cards)
+  // =========================================================================
+
+  const miniCanvases = Array.from(document.querySelectorAll(".mini-3d-canvas"));
+
+  function renderMiniIllustrations(time) {
+    const t = time * 0.0011;
+    miniCanvases.forEach((canvas) => {
+      const shape = canvas.dataset.shape;
+      const { width, height, dpr } = sizeCanvasToDisplay(canvas);
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const cx = width / 2;
+      const cy = height / 2;
+      const scale = Math.min(width, height) * 0.14;
+      const cam = { yaw: 0.55 + Math.sin(t * 0.7) * 0.25, pitch: 0.38, fov: 13 };
+
+      if (shape === "vector-plane") {
+        // Glossy emerald-mint 3D tetrahedron + intersecting glass plane
+        const verts = [
+          { x: 0, y: 2.3, z: 0 },
+          { x: -2.0, y: -1.4, z: 1.5 },
+          { x: 2.1, y: -1.2, z: 1.2 },
+          { x: 0.1, y: -1.3, z: -2.1 },
+        ];
+        const faces = [
+          [0, 1, 2],
+          [0, 2, 3],
+          [0, 3, 1],
+          [1, 3, 2],
+        ];
+        const projected = verts.map((v) => projectPoint(v, cam, cx, cy, scale));
+        faces.sort((fa, fb) => {
+          const za = (projected[fa[0]].z + projected[fa[1]].z + projected[fa[2]].z) / 3;
+          const zb = (projected[fb[0]].z + projected[fb[1]].z + projected[fb[2]].z) / 3;
+          return zb - za;
+        });
+
+        faces.forEach((f, idx) => {
+          const pts = f.map((i) => projected[i]);
+          const g = ctx.createLinearGradient(pts[0].x, pts[0].y, pts[2].x, pts[2].y);
+          g.addColorStop(0, idx % 2 === 0 ? "rgba(63, 210, 164, 0.76)" : "rgba(43, 182, 138, 0.62)");
+          g.addColorStop(1, "rgba(69, 167, 198, 0.78)");
+          ctx.fillStyle = g;
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.75)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          ctx.lineTo(pts[1].x, pts[1].y);
+          ctx.lineTo(pts[2].x, pts[2].y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        // Glowing normal vector through apex
+        const o = projectPoint({ x: 0, y: -0.4, z: 0 }, cam, cx, cy, scale);
+        const tip = projectPoint({ x: 0, y: 3.1, z: 0 }, cam, cx, cy, scale);
+        drawLine3D(ctx, cam, cx, cy, scale, { x: 0, y: -0.4, z: 0 }, { x: 0, y: 3.1, z: 0 }, "#0f766e", 2.6);
+        drawArrowHead(ctx, o, tip, "#0f766e", 8);
+        drawGlowDot(ctx, projected[0], 6, "#5ce66e", "rgba(92, 230, 110, 0.5)");
+      } else if (shape === "distance-line") {
+        // Wireframe bounding prism + 2 glossy spheres A and B
+        const A = { x: -1.7, y: -1.2, z: -1.1 };
+        const B = { x: 1.7, y: 1.3, z: 1.2 };
+        const corners = [
+          { x: A.x, y: A.y, z: A.z },
+          { x: B.x, y: A.y, z: A.z },
+          { x: B.x, y: A.y, z: B.z },
+          { x: A.x, y: A.y, z: B.z },
+          { x: A.x, y: B.y, z: A.z },
+          { x: B.x, y: B.y, z: A.z },
+          { x: B.x, y: B.y, z: B.z },
+          { x: A.x, y: B.y, z: B.z },
+        ];
+        const edges = [
+          [0, 1], [1, 2], [2, 3], [3, 0],
+          [4, 5], [5, 6], [6, 7], [7, 4],
+          [0, 4], [1, 5], [2, 6], [3, 7],
+        ];
+        edges.forEach(([i, j]) =>
+          drawLine3D(ctx, cam, cx, cy, scale, corners[i], corners[j], "rgba(69, 167, 198, 0.42)", 1.3, true)
+        );
+        drawLine3D(ctx, cam, cx, cy, scale, A, B, "#1e8c93", 3);
+        drawGlowDot(ctx, projectPoint(A, cam, cx, cy, scale), 9, "#3fd2a4", "rgba(63, 210, 164, 0.45)");
+        drawGlowDot(ctx, projectPoint(B, cam, cx, cy, scale), 9, "#45a7c6", "rgba(69, 167, 198, 0.45)");
+        drawGlowDot(ctx, projectPoint({ x: 0, y: 0.05, z: 0.05 }, cam, cx, cy, scale), 5, "#ffffff", "rgba(43, 182, 138, 0.5)");
+      } else if (shape === "sphere-octant") {
+        // Translucent emerald glass sphere with latitude/longitude ribs
+        const r = 2.05;
+        const centerProj = projectPoint({ x: 0, y: 0, z: 0 }, cam, cx, cy, scale);
+        const radPx = r * scale;
+        const sg = ctx.createRadialGradient(centerProj.x - radPx * 0.3, centerProj.y - radPx * 0.3, radPx * 0.12, centerProj.x, centerProj.y, radPx);
+        sg.addColorStop(0, "rgba(180, 250, 228, 0.92)");
+        sg.addColorStop(0.55, "rgba(63, 210, 164, 0.72)");
+        sg.addColorStop(1, "rgba(30, 140, 147, 0.85)");
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(centerProj.x, centerProj.y, radPx, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Longitude & latitude glass rings
+        for (let ring = 0; ring < 3; ring++) {
+          ctx.beginPath();
+          for (let a = 0; a <= 36; a++) {
+            const ang = (a / 36) * Math.PI * 2;
+            const pt =
+              ring === 0
+                ? { x: Math.cos(ang) * r, y: 0, z: Math.sin(ang) * r }
+                : ring === 1
+                ? { x: Math.cos(ang) * r, y: Math.sin(ang) * r, z: 0 }
+                : { x: 0, y: Math.cos(ang) * r, z: Math.sin(ang) * r };
+            const pr = projectPoint(pt, cam, cx, cy, scale);
+            if (a === 0) ctx.moveTo(pr.x, pr.y);
+            else ctx.lineTo(pr.x, pr.y);
+          }
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+          ctx.lineWidth = 1.25;
+          ctx.stroke();
+        }
+      } else if (shape === "intersect-planes") {
+        // Two intersecting translucent emerald/cyan glass planes (on steel card)
+        const p1 = [
+          { x: -2.1, y: -1.4, z: -1.2 },
+          { x: 2.1, y: -1.4, z: 1.2 },
+          { x: 2.1, y: 1.6, z: 1.2 },
+          { x: -2.1, y: 1.6, z: -1.2 },
+        ].map((v) => projectPoint(v, cam, cx, cy, scale));
+
+        const p2 = [
+          { x: -1.4, y: -1.5, z: 1.8 },
+          { x: 1.4, y: -1.5, z: -1.8 },
+          { x: 1.4, y: 1.5, z: -1.8 },
+          { x: -1.4, y: 1.5, z: 1.8 },
+        ].map((v) => projectPoint(v, cam, cx, cy, scale));
+
+        [p1, p2].forEach((poly, idx) => {
+          ctx.save();
+          ctx.fillStyle = idx === 0 ? "rgba(110, 231, 183, 0.58)" : "rgba(125, 211, 252, 0.54)";
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          poly.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        drawLine3D(ctx, cam, cx, cy, scale, { x: 0, y: -1.7, z: 0 }, { x: 0, y: 1.7, z: 0 }, "#ffffff", 2.4);
+      }
+    });
+  }
+
+  // =========================================================================
+  // 4. INTERACTIVE OCTANTS EXPLORER
+  // =========================================================================
+
+  const OCTANTS = [
+    { id: 1, name: "Octant I", signs: "(+, +, +)", sample: { x: 3, y: 3, z: 2 }, desc: "All three coordinates positive." },
+    { id: 2, name: "Octant II", signs: "(-, +, +)", sample: { x: -3, y: 3, z: 2 }, desc: "Negative X, positive Y and Z." },
+    { id: 3, name: "Octant III", signs: "(-, -, +)", sample: { x: -3, y: -2, z: 3 }, desc: "Negative X & Y, positive Z." },
+    { id: 4, name: "Octant IV", signs: "(+, -, +)", sample: { x: 3, y: -2, z: 3 }, desc: "Positive X & Z, negative Y." },
+    { id: 5, name: "Octant V", signs: "(+, +, -)", sample: { x: 3, y: 3, z: -2 }, desc: "Positive X & Y, negative Z." },
+    { id: 6, name: "Octant VI", signs: "(-, +, -)", sample: { x: -3, y: 3, z: -2 }, desc: "Negative X & Z, positive Y." },
+    { id: 7, name: "Octant VII", signs: "(-, -, -)", sample: { x: -3, y: -3, z: -2 }, desc: "All three coordinates negative." },
+    { id: 8, name: "Octant VIII", signs: "(+, -, -)", sample: { x: 3, y: -3, z: -2 }, desc: "Positive X, negative Y and Z." },
+  ];
+
+  const octantGrid = document.getElementById("octantGrid");
+  let activeOctantId = 1;
+
+  function classifyOctant(x, y, z) {
+    if (x === 0 || y === 0 || z === 0) return t("onAxis");
+    const found = OCTANTS.find(
+      (o) =>
+        (x > 0 ? o.sample.x > 0 : o.sample.x < 0) &&
+        (y > 0 ? o.sample.y > 0 : o.sample.y < 0) &&
+        (z > 0 ? o.sample.z > 0 : o.sample.z < 0)
+    );
+    return found ? `${t("octantLabel")} ${romanNum(found.id)} ${found.signs}` : "Origin";
+  }
+
+  function romanNum(n) {
+    return ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"][n - 1] || String(n);
+  }
+
+  function renderOctants() {
+    if (!octantGrid) return;
+    const descs = t("octantDescs");
+    octantGrid.innerHTML = OCTANTS.map(
+      (o, idx) => `
+      <button type="button" class="octant-card ${o.id === activeOctantId ? "is-active" : ""}" data-octant="${o.id}">
+        <div class="octant-card-head">
+          <span class="octant-num">${t("octantLabel")} ${romanNum(o.id)}</span>
+          <span class="octant-signs">${o.signs}</span>
+        </div>
+        <div class="octant-example">P(${o.sample.x}, ${o.sample.y}, ${o.sample.z})</div>
+        <div class="octant-desc">${descs[idx] || o.desc}</div>
+      </button>
+    `
+    ).join("");
+
+    octantGrid.querySelectorAll(".octant-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeOctantId = Number(btn.dataset.octant);
+        const oct = OCTANTS.find((o) => o.id === activeOctantId);
+        if (oct) {
+          labState.vec = { ...oct.sample };
+          setLabMode("vectors");
+          renderOctants();
+          document.getElementById("lab").scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+  }
+
+  // =========================================================================
+  // 5. INTERACTIVE 3D COORDINATE LAB
+  // =========================================================================
+
+  const labCanvas = document.getElementById("lab3dCanvas");
+  const labControlsBody = document.getElementById("labControlsBody");
+  const labReadouts = document.getElementById("labReadouts");
+  const resetViewBtn = document.getElementById("resetViewBtn");
+  const toggleSpinBtn = document.getElementById("toggleSpinBtn");
+  const zoomInBtn = document.getElementById("zoomInBtn");
+  const zoomOutBtn = document.getElementById("zoomOutBtn");
+
+  const labCam = { yaw: 0.72, pitch: 0.42, fov: 16, zoom: 1, allowZoom: true };
+  let labAutoSpin = true;
+  let labDragging = false;
+
+  const labState = {
+    mode: "vectors",
+    vec: { x: 3, y: 4, z: 2 },
+    distA: { x: -2, y: 1, z: -2 },
+    distB: { x: 3, y: 3, z: 2 },
+    ratioM: 1,
+    ratioN: 1,
+    plane: { a: 2, b: 3, c: 2, d: 6 },
+    sphere: { h: 0.5, k: 0.5, l: 0, r: 2.5 },
+  };
+
+  if (labCanvas) {
+    attachOrbitControls(labCanvas, labCam, (isDown) => {
+      labDragging = isDown;
+    });
+  }
+
+  if (resetViewBtn) {
+    resetViewBtn.addEventListener("click", () => {
+      labCam.yaw = 0.72;
+      labCam.pitch = 0.42;
+      labCam.zoom = 1;
+    });
+  }
+
+  if (zoomInBtn) {
+    zoomInBtn.addEventListener("click", () => {
+      labCam.zoom = Math.min(1.75, labCam.zoom + 0.15);
+    });
+  }
+
+  if (zoomOutBtn) {
+    zoomOutBtn.addEventListener("click", () => {
+      labCam.zoom = Math.max(0.6, labCam.zoom - 0.15);
+    });
+  }
+
+  if (toggleSpinBtn) {
+    toggleSpinBtn.addEventListener("click", () => {
+      labAutoSpin = !labAutoSpin;
+      toggleSpinBtn.textContent = labAutoSpin ? t("autoRotateOn") : t("autoRotateOff");
+    });
+  }
+
+  function sliderHTML(id, label, min, max, step, val) {
+    return `
+      <div class="slider-row">
+        <label for="${id}">${label}</label>
+        <input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}" />
+        <span class="slider-val" id="${id}-val">${val}</span>
+      </div>
+    `;
+  }
+
+  function bindSlider(id, getter, setter) {
+    const el = document.getElementById(id);
+    const valEl = document.getElementById(`${id}-val`);
+    if (!el) return;
+    el.addEventListener("input", () => {
+      const v = Number(el.value);
+      setter(v);
+      if (valEl) valEl.textContent = String(v);
+      updateLabReadouts();
+    });
+    if (valEl) valEl.textContent = String(getter());
+  }
+
+  function renderLabControls() {
+    if (!labControlsBody) return;
+
+    if (labState.mode === "vectors") {
+      labControlsBody.innerHTML = `
+        <h3 class="control-group-title">${t("ctrlVecTitle")}</h3>
+        <div class="slider-grid">
+          ${sliderHTML("vx", t("lblX"), -5, 5, 0.5, labState.vec.x)}
+          ${sliderHTML("vy", t("lblY"), -5, 5, 0.5, labState.vec.y)}
+          ${sliderHTML("vz", t("lblZ"), -5, 5, 0.5, labState.vec.z)}
+        </div>
+      `;
+      bindSlider("vx", () => labState.vec.x, (v) => (labState.vec.x = v));
+      bindSlider("vy", () => labState.vec.y, (v) => (labState.vec.y = v));
+      bindSlider("vz", () => labState.vec.z, (v) => (labState.vec.z = v));
+    } else if (labState.mode === "distance") {
+      labControlsBody.innerHTML = `
+        <h3 class="control-group-title">${t("ctrlDistTitle")}</h3>
+        <div class="slider-grid">
+          ${sliderHTML("ax", "A.x", -4, 4, 0.5, labState.distA.x)}
+          ${sliderHTML("ay", "A.y", -4, 4, 0.5, labState.distA.y)}
+          ${sliderHTML("az", "A.z", -4, 4, 0.5, labState.distA.z)}
+          ${sliderHTML("bx", "B.x", -4, 4, 0.5, labState.distB.x)}
+          ${sliderHTML("by", "B.y", -4, 4, 0.5, labState.distB.y)}
+          ${sliderHTML("bz", "B.z", -4, 4, 0.5, labState.distB.z)}
+          ${sliderHTML("rm", t("lblRatioM"), 1, 5, 1, labState.ratioM)}
+          ${sliderHTML("rn", t("lblRatioN"), 1, 5, 1, labState.ratioN)}
+        </div>
+      `;
+      bindSlider("ax", () => labState.distA.x, (v) => (labState.distA.x = v));
+      bindSlider("ay", () => labState.distA.y, (v) => (labState.distA.y = v));
+      bindSlider("az", () => labState.distA.z, (v) => (labState.distA.z = v));
+      bindSlider("bx", () => labState.distB.x, (v) => (labState.distB.x = v));
+      bindSlider("by", () => labState.distB.y, (v) => (labState.distB.y = v));
+      bindSlider("bz", () => labState.distB.z, (v) => (labState.distB.z = v));
+      bindSlider("rm", () => labState.ratioM, (v) => (labState.ratioM = v));
+      bindSlider("rn", () => labState.ratioN, (v) => (labState.ratioN = v));
+    } else if (labState.mode === "planes") {
+      labControlsBody.innerHTML = `
+        <h3 class="control-group-title">${t("ctrlPlaneTitle")}</h3>
+        <div class="slider-grid">
+          ${sliderHTML("pa", t("lblCoeffA"), -4, 4, 0.5, labState.plane.a)}
+          ${sliderHTML("pb", t("lblCoeffB"), -4, 4, 0.5, labState.plane.b)}
+          ${sliderHTML("pc", t("lblCoeffC"), -4, 4, 0.5, labState.plane.c)}
+          ${sliderHTML("pd", t("lblConstD"), -8, 8, 0.5, labState.plane.d)}
+        </div>
+      `;
+      bindSlider("pa", () => labState.plane.a, (v) => (labState.plane.a = v));
+      bindSlider("pb", () => labState.plane.b, (v) => (labState.plane.b = v));
+      bindSlider("pc", () => labState.plane.c, (v) => (labState.plane.c = v));
+      bindSlider("pd", () => labState.plane.d, (v) => (labState.plane.d = v));
+    } else if (labState.mode === "sphere") {
+      labControlsBody.innerHTML = `
+        <h3 class="control-group-title">${t("ctrlSphereTitle")}</h3>
+        <div class="slider-grid">
+          ${sliderHTML("sh", t("lblCenterH"), -2.5, 2.5, 0.5, labState.sphere.h)}
+          ${sliderHTML("sk", t("lblCenterK"), -2.5, 2.5, 0.5, labState.sphere.k)}
+          ${sliderHTML("sl", t("lblCenterL"), -2.5, 2.5, 0.5, labState.sphere.l)}
+          ${sliderHTML("sr", t("lblRadius"), 1, 3.8, 0.2, labState.sphere.r)}
+        </div>
+      `;
+      bindSlider("sh", () => labState.sphere.h, (v) => (labState.sphere.h = v));
+      bindSlider("sk", () => labState.sphere.k, (v) => (labState.sphere.k = v));
+      bindSlider("sl", () => labState.sphere.l, (v) => (labState.sphere.l = v));
+      bindSlider("sr", () => labState.sphere.r, (v) => (labState.sphere.r = v));
+    }
+
+    updateLabReadouts();
+  }
+
+  function readoutCard(label, val, full = false) {
+    return `
+      <div class="readout-box ${full ? "full" : ""}">
+        <span class="readout-label">${label}</span>
+        <span class="readout-value">${val}</span>
+      </div>
+    `;
+  }
+
+  function updateLabReadouts() {
+    if (!labReadouts) return;
+
+    if (labState.mode === "vectors") {
+      const { x, y, z } = labState.vec;
+      const mag = Math.hypot(x, y, z);
+      const l = mag > 0 ? (x / mag).toFixed(3) : "0.000";
+      const m = mag > 0 ? (y / mag).toFixed(3) : "0.000";
+      const n = mag > 0 ? (z / mag).toFixed(3) : "0.000";
+      labReadouts.innerHTML =
+        readoutCard(t("roVectorOP"), `${x}<span class="vec-hat">i</span> + ${y}<span class="vec-hat">j</span> + ${z}<span class="vec-hat">k</span>`) +
+        readoutCard(t("roMagnitude"), `${mag.toFixed(3)} ${t("units")}`) +
+        readoutCard(t("roDirCosines"), `(${l}, ${m}, ${n})`, true) +
+        readoutCard(t("roRegion"), classifyOctant(x, y, z), true);
+    } else if (labState.mode === "distance") {
+      const { distA: A, distB: B, ratioM: m, ratioN: n } = labState;
+      const dx = B.x - A.x;
+      const dy = B.y - A.y;
+      const dz = B.z - A.z;
+      const d = Math.hypot(dx, dy, dz);
+      const rx = ((m * B.x + n * A.x) / (m + n)).toFixed(2);
+      const ry = ((m * B.y + n * A.y) / (m + n)).toFixed(2);
+      const rz = ((m * B.z + n * A.z) / (m + n)).toFixed(2);
+      labReadouts.innerHTML =
+        readoutCard(t("roEuclidDist"), `${d.toFixed(3)} ${t("units")}`) +
+        readoutCard(t("roDirRatios"), `⟨${dx}, ${dy}, ${dz}⟩`) +
+        readoutCard(`${t("roSectionPt")} (${m}:${n})`, `(${rx}, ${ry}, ${rz})`, true);
+    } else if (labState.mode === "planes") {
+      const { a, b, c, d } = labState.plane;
+      const nMag = Math.hypot(a, b, c);
+      const distOrigin = nMag > 0 ? (Math.abs(d) / nMag).toFixed(3) : t("undef");
+      const ix = a !== 0 ? (d / a).toFixed(2) : "∞";
+      const iy = b !== 0 ? (d / b).toFixed(2) : "∞";
+      const iz = c !== 0 ? (d / c).toFixed(2) : "∞";
+      labReadouts.innerHTML =
+        readoutCard(t("roNormalVec"), `⟨${a}, ${b}, ${c}⟩`) +
+        readoutCard(t("roOriginDist"), `${distOrigin}`) +
+        readoutCard(t("roIntercepts"), `(${ix}, ${iy}, ${iz})`, true);
+    } else if (labState.mode === "sphere") {
+      const { h, k, l, r } = labState.sphere;
+      const area = 4 * Math.PI * r * r;
+      const vol = (4 / 3) * Math.PI * r * r * r;
+      labReadouts.innerHTML =
+        readoutCard(t("roSurfArea"), `${area.toFixed(2)} ${t("sqUnits")}`) +
+        readoutCard(t("roVolume"), `${vol.toFixed(2)} ${t("cuUnits")}`) +
+        readoutCard(t("roCartesian"), `(x ${h >= 0 ? "-" : "+"} ${Math.abs(h)})² + (y ${k >= 0 ? "-" : "+"} ${Math.abs(k)})² + (z ${l >= 0 ? "-" : "+"} ${Math.abs(l)})² = ${(r * r).toFixed(2)}`, true);
+    }
+  }
+
+  function clipPlaneToCube(a, b, c, d, bound = 4.5) {
+    // Intersect plane ax + by + cz = d with all 12 edges of cube [-bound, bound]^3
+    const corners = [
+      [-bound, -bound, -bound],
+      [bound, -bound, -bound],
+      [bound, bound, -bound],
+      [-bound, bound, -bound],
+      [-bound, -bound, bound],
+      [bound, -bound, bound],
+      [bound, bound, bound],
+      [-bound, bound, bound],
+    ];
+    const edges = [
+      [0, 1], [1, 2], [2, 3], [3, 0],
+      [4, 5], [5, 6], [6, 7], [7, 4],
+      [0, 4], [1, 5], [2, 6], [3, 7],
+    ];
+    const pts = [];
+    const evalP = (p) => a * p[0] + b * p[1] + c * p[2] - d;
+
+    edges.forEach(([i, j]) => {
+      const p1 = corners[i];
+      const p2 = corners[j];
+      const v1 = evalP(p1);
+      const v2 = evalP(p2);
+      if (Math.abs(v1 - v2) > 1e-6 && ((v1 <= 0 && v2 >= 0) || (v1 >= 0 && v2 <= 0))) {
+        const t = v1 / (v1 - v2);
+        pts.push({
+          x: p1[0] + t * (p2[0] - p1[0]),
+          y: p1[1] + t * (p2[1] - p1[1]),
+          z: p1[2] + t * (p2[2] - p1[2]),
+        });
+      }
+    });
+
+    if (pts.length < 3) return [];
+    const centroid = pts.reduce((acc, p) => ({ x: acc.x + p.x / pts.length, y: acc.y + p.y / pts.length, z: acc.z + p.z / pts.length }), { x: 0, y: 0, z: 0 });
+    const nLen = Math.hypot(a, b, c) || 1;
+    const nx = a / nLen;
+    const ny = b / nLen;
+    const nz = c / nLen;
+    // Tangent basis for angular sorting
+    const ref = Math.abs(nx) < 0.8 ? { x: 1, y: 0, z: 0 } : { x: 0, y: 1, z: 0 };
+    const u = {
+      x: ny * ref.z - nz * ref.y,
+      y: nz * ref.x - nx * ref.z,
+      z: nx * ref.y - ny * ref.x,
+    };
+    const uLen = Math.hypot(u.x, u.y, u.z) || 1;
+    u.x /= uLen;
+    u.y /= uLen;
+    u.z /= uLen;
+    const v = {
+      x: ny * u.z - nz * u.y,
+      y: nz * u.x - nx * u.z,
+      z: nx * u.y - ny * u.x,
+    };
+
+    pts.sort((pA, pB) => {
+      const da = { x: pA.x - centroid.x, y: pA.y - centroid.y, z: pA.z - centroid.z };
+      const db = { x: pB.x - centroid.x, y: pB.y - centroid.y, z: pB.z - centroid.z };
+      const angA = Math.atan2(da.x * v.x + da.y * v.y + da.z * v.z, da.x * u.x + da.y * u.y + da.z * u.z);
+      const angB = Math.atan2(db.x * v.x + db.y * v.y + db.z * v.z, db.x * u.x + db.y * u.y + db.z * u.z);
+      return angA - angB;
+    });
+    return pts;
+  }
+
+  function renderLabScene() {
+    if (!labCanvas) return;
+    const { width, height, dpr } = sizeCanvasToDisplay(labCanvas);
+    const ctx = labCanvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    if (labAutoSpin && !labDragging) {
+      labCam.yaw += 0.0035;
+    }
+
+    const cx = width / 2;
+    const cy = height * 0.52;
+    const scale = Math.min(width, height) * 0.08 * labCam.zoom;
+
+    drawAxes(ctx, labCam, cx, cy, scale, 5, 12);
+
+    if (labState.mode === "vectors") {
+      const P = labState.vec;
+      const originP = projectPoint({ x: 0, y: 0, z: 0 }, labCam, cx, cy, scale);
+      const pProj = projectPoint(P, labCam, cx, cy, scale);
+
+      // Dashed bounding box
+      drawLine3D(ctx, labCam, cx, cy, scale, P, { x: P.x, y: 0, z: P.z }, "rgba(40, 121, 192, 0.48)", 1.3, true);
+      drawLine3D(ctx, labCam, cx, cy, scale, { x: P.x, y: 0, z: P.z }, { x: P.x, y: 0, z: 0 }, "rgba(40, 121, 192, 0.35)", 1.2, true);
+      drawLine3D(ctx, labCam, cx, cy, scale, { x: P.x, y: 0, z: P.z }, { x: 0, y: 0, z: P.z }, "rgba(40, 121, 192, 0.35)", 1.2, true);
+      drawLine3D(ctx, labCam, cx, cy, scale, P, { x: 0, y: P.y, z: 0 }, "rgba(43, 182, 138, 0.3)", 1.2, true);
+
+      drawLine3D(ctx, labCam, cx, cy, scale, { x: 0, y: 0, z: 0 }, P, "#1e8c93", 3.2);
+      drawArrowHead(ctx, originP, pProj, "#1e8c93", 10);
+      drawGlowDot(ctx, pProj, 7.5, "#2bb68a", "rgba(63, 210, 164, 0.5)");
+
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = "#1a232e";
+      ctx.fillText(`P(${P.x}, ${P.y}, ${P.z})`, pProj.x + 11, pProj.y - 8);
+    } else if (labState.mode === "distance") {
+      const A = labState.distA;
+      const B = labState.distB;
+      const m = labState.ratioM;
+      const n = labState.ratioN;
+      const R = {
+        x: (m * B.x + n * A.x) / (m + n),
+        y: (m * B.y + n * A.y) / (m + n),
+        z: (m * B.z + n * A.z) / (m + n),
+      };
+
+      drawLine3D(ctx, labCam, cx, cy, scale, A, { x: A.x, y: 0, z: A.z }, "rgba(100,116,139,0.3)", 1, true);
+      drawLine3D(ctx, labCam, cx, cy, scale, B, { x: B.x, y: 0, z: B.z }, "rgba(100,116,139,0.3)", 1, true);
+      drawLine3D(ctx, labCam, cx, cy, scale, A, B, "#2879c0", 3);
+
+      const pA = projectPoint(A, labCam, cx, cy, scale);
+      const pB = projectPoint(B, labCam, cx, cy, scale);
+      const pR = projectPoint(R, labCam, cx, cy, scale);
+
+      drawGlowDot(ctx, pA, 7, "#3fd2a4", "rgba(63, 210, 164, 0.45)");
+      drawGlowDot(ctx, pB, 7, "#2879c0", "rgba(40, 121, 192, 0.45)");
+      drawGlowDot(ctx, pR, 5.5, "#f59e0b", "rgba(245, 158, 11, 0.4)");
+
+      ctx.font = '700 11px "JetBrains Mono", monospace';
+      ctx.fillStyle = "#1a232e";
+      ctx.fillText(`A(${A.x},${A.y},${A.z})`, pA.x + 10, pA.y - 6);
+      ctx.fillText(`B(${B.x},${B.y},${B.z})`, pB.x + 10, pB.y - 6);
+      ctx.fillStyle = "#b45309";
+      ctx.fillText("R", pR.x + 9, pR.y + 12);
+    } else if (labState.mode === "planes") {
+      const { a, b, c, d } = labState.plane;
+      if (Math.abs(a) + Math.abs(b) + Math.abs(c) > 0.01) {
+        const poly = clipPlaneToCube(a, b, c, d, 4.2);
+        if (poly.length >= 3) {
+          const projPoly = poly.map((pt) => projectPoint(pt, labCam, cx, cy, scale));
+          ctx.save();
+          const pg = ctx.createLinearGradient(projPoly[0].x, projPoly[0].y, projPoly[2].x, projPoly[2].y);
+          pg.addColorStop(0, "rgba(63, 210, 164, 0.42)");
+          pg.addColorStop(1, "rgba(69, 167, 198, 0.48)");
+          ctx.fillStyle = pg;
+          ctx.strokeStyle = "rgba(30, 140, 147, 0.85)";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          projPoly.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        // Normal vector from origin
+        const nLen = Math.hypot(a, b, c) || 1;
+        const nTip = { x: (a / nLen) * 2.5, y: (b / nLen) * 2.5, z: (c / nLen) * 2.5 };
+        const o = projectPoint({ x: 0, y: 0, z: 0 }, labCam, cx, cy, scale);
+        const t = projectPoint(nTip, labCam, cx, cy, scale);
+        drawLine3D(ctx, labCam, cx, cy, scale, { x: 0, y: 0, z: 0 }, nTip, "#0f766e", 2.8);
+        drawArrowHead(ctx, o, t, "#0f766e", 8);
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = "#0f766e";
+        ctx.fillText("n", t.x + 8, t.y - 4);
+        // Draw crisp vector arrow above 'n' on canvas
+        ctx.strokeStyle = "#0f766e";
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(t.x + 7, t.y - 14);
+        ctx.lineTo(t.x + 16, t.y - 14);
+        ctx.lineTo(t.x + 13.5, t.y - 16.5);
+        ctx.stroke();
+      }
+    } else if (labState.mode === "sphere") {
+      const { h, k, l, r } = labState.sphere;
+      const center = { x: h, y: k, z: l };
+      const cProj = projectPoint(center, labCam, cx, cy, scale);
+      const radPx = r * cProj.scale;
+
+      ctx.save();
+      const sg = ctx.createRadialGradient(cProj.x - radPx * 0.28, cProj.y - radPx * 0.28, radPx * 0.08, cProj.x, cProj.y, radPx);
+      sg.addColorStop(0, "rgba(186, 250, 232, 0.72)");
+      sg.addColorStop(0.6, "rgba(63, 210, 164, 0.36)");
+      sg.addColorStop(1, "rgba(40, 121, 192, 0.45)");
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(cProj.x, cProj.y, radPx, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(30, 140, 147, 0.55)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+
+      // Wireframe rings around center
+      for (let ring = 0; ring < 3; ring++) {
+        ctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const ang = (i / 40) * Math.PI * 2;
+          const pt =
+            ring === 0
+              ? { x: h + Math.cos(ang) * r, y: k, z: l + Math.sin(ang) * r }
+              : ring === 1
+              ? { x: h + Math.cos(ang) * r, y: k + Math.sin(ang) * r, z: l }
+              : { x: h, y: k + Math.cos(ang) * r, z: l + Math.sin(ang) * r };
+          const pr = projectPoint(pt, labCam, cx, cy, scale);
+          if (i === 0) ctx.moveTo(pr.x, pr.y);
+          else ctx.lineTo(pr.x, pr.y);
+        }
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+        ctx.lineWidth = 1.15;
+        ctx.stroke();
+      }
+
+      const rim = { x: h + r, y: k, z: l };
+      drawLine3D(ctx, labCam, cx, cy, scale, center, rim, "#1a232e", 2);
+      drawGlowDot(ctx, cProj, 5.5, "#1a232e", "rgba(40, 121, 192, 0.35)");
+    }
+  }
+
+  function setLabMode(mode) {
+    labState.mode = mode;
+    document.querySelectorAll(".mode-tab").forEach((tab) => {
+      const isMatch = tab.dataset.mode === mode;
+      tab.classList.toggle("active", isMatch);
+      tab.setAttribute("aria-selected", String(isMatch));
+    });
+    renderLabControls();
+  }
+
+  document.querySelectorAll(".mode-tab").forEach((tab) => {
+    tab.addEventListener("click", () => setLabMode(tab.dataset.mode));
+  });
+
+  document.querySelectorAll("[data-mode]").forEach((el) => {
+    if (!el.classList.contains("mode-tab")) {
+      el.addEventListener("click", () => {
+        setLabMode(el.dataset.mode);
+      });
+    }
+  });
+
+  // =========================================================================
+  // 6. INTERACTIVE PRACTICE QUIZ
+  // =========================================================================
+
+  const QUIZ = [
+    {
+      q: "Which octant contains the point P(−4, 2, −5)?",
+      options: ["Octant II", "Octant VI", "Octant VII", "Octant IV"],
+      answer: 1,
+      explain: "Since x < 0, y > 0, and z < 0, the signs are (−, +, −), which is Octant VI.",
+    },
+    {
+      q: "What is the Euclidean distance from O(0, 0, 0) to P(2, 3, 6)?",
+      options: ["6 units", "7 units", "9 units", "11 units"],
+      answer: 1,
+      explain: "d = √(2² + 3² + 6²) = √(4 + 9 + 36) = √49 = 7 units.",
+    },
+    {
+      q: "If a line has direction cosines (l, m, n), what is the value of l² + m² + n²?",
+      options: ["0", "1", "2", "3"],
+      answer: 1,
+      explain: "Direction cosines satisfy the fundamental unit-vector identity l² + m² + n² = 1.",
+    },
+    {
+      q: "What is a normal vector to the plane 3x − 4y + 5z = 12?",
+      options: ["⟨3, −4, 5⟩", "⟨3, 4, 12⟩", "⟨−4, 5, 12⟩", "⟨1, 1, 1⟩"],
+      answer: 0,
+      explain: "For Ax + By + Cz = D, the normal vector coefficients are directly ⟨A, B, C⟩ = ⟨3, −4, 5⟩.",
+    },
+  ];
+
+  let quizIndex = 0;
+  let quizScore = 0;
+  let quizAnswered = 0;
+  let currentLocked = false;
+
+  const quizProgress = document.getElementById("quizProgress");
+  const quizQuestion = document.getElementById("quizQuestion");
+  const quizOptions = document.getElementById("quizOptions");
+  const quizFeedback = document.getElementById("quizFeedback");
+  const quizScoreEl = document.getElementById("quizScore");
+  const nextQuestionBtn = document.getElementById("nextQuestionBtn");
+
+  function renderQuizQuestion() {
+    if (!quizQuestion) return;
+    currentLocked = false;
+    const quizList = t("quizItems");
+    const item = quizList[quizIndex];
+    quizProgress.textContent = t("qProgress").replace("{i}", quizIndex + 1).replace("{t}", quizList.length);
+    quizQuestion.textContent = item.q;
+    quizFeedback.textContent = "";
+    nextQuestionBtn.disabled = true;
+    nextQuestionBtn.textContent = quizIndex === quizList.length - 1 ? t("qRestart") : t("qNext");
+
+    quizOptions.innerHTML = item.options
+      .map((opt, idx) => `<button type="button" class="quiz-option" data-idx="${idx}">${opt}</button>`)
+      .join("");
+
+    quizOptions.querySelectorAll(".quiz-option").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (currentLocked) return;
+        currentLocked = true;
+        quizAnswered++;
+        const chosen = Number(btn.dataset.idx);
+        const correct = item.answer;
+
+        quizOptions.querySelectorAll(".quiz-option").forEach((optBtn, idx) => {
+          optBtn.disabled = true;
+          if (idx === correct) optBtn.classList.add("is-correct");
+          if (idx === chosen && chosen !== correct) optBtn.classList.add("is-wrong");
+        });
+
+        if (chosen === correct) {
+          quizScore++;
+          quizFeedback.textContent = `${t("qCorrect")} ${item.explain}`;
+        } else {
+          quizFeedback.textContent = `${t("qWrong")} ${item.explain}`;
+        }
+        quizScoreEl.textContent = `${quizScore} / ${quizAnswered}`;
+        nextQuestionBtn.disabled = false;
+      });
+    });
+  }
+
+  if (nextQuestionBtn) {
+    nextQuestionBtn.addEventListener("click", () => {
+      const quizList = t("quizItems");
+      if (quizIndex === quizList.length - 1) {
+        quizIndex = 0;
+        quizScore = 0;
+        quizAnswered = 0;
+        quizScoreEl.textContent = "0 / 0";
+      } else {
+        quizIndex++;
+      }
+      renderQuizQuestion();
+    });
+  }
+
+  // =========================================================================
+  // 7. 5-STAR RATING SYSTEM
+  // =========================================================================
+
+  const starPicker = document.getElementById("starPicker");
+  const submitRatingBtn = document.getElementById("submitRatingBtn");
+  const ratingCommentInput = document.getElementById("ratingCommentInput");
+  const ratingAvgNum = document.getElementById("ratingAvgNum");
+  const ratingStaticStars = document.getElementById("ratingStaticStars");
+  const ratingCountText = document.getElementById("ratingCountText");
+  const ratingStatus = document.getElementById("ratingStatus");
+
+  let selectedStars = 0;
+  let ratingSum = 117;
+  let ratingCount = 24;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem("axis3d_rating_stats") || "null");
+    if (saved && typeof saved.sum === "number" && typeof saved.count === "number") {
+      ratingSum = saved.sum;
+      ratingCount = saved.count;
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+
+  function refreshStarVisuals(hoverCount = 0) {
+    if (!starPicker) return;
+    const activeCount = hoverCount || selectedStars;
+    starPicker.querySelectorAll(".star-btn").forEach((btn) => {
+      const val = Number(btn.dataset.star);
+      btn.classList.toggle("is-selected", val <= selectedStars);
+      btn.classList.toggle("is-hovered", hoverCount > 0 && val <= activeCount);
+    });
+  }
+
+  function updateRatingSummary() {
+    const avg = Math.min(5, Math.max(1, ratingSum / ratingCount));
+    if (ratingAvgNum) ratingAvgNum.textContent = avg.toFixed(1);
+    if (ratingStaticStars) {
+      const filled = Math.round(avg);
+      ratingStaticStars.textContent = "★".repeat(filled) + "☆".repeat(5 - filled);
+    }
+    if (ratingCountText) ratingCountText.textContent = t("ratingCount").replace("{n}", String(ratingCount));
+  }
+
+  if (starPicker) {
+    starPicker.querySelectorAll(".star-btn").forEach((btn) => {
+      const val = Number(btn.dataset.star);
+      btn.addEventListener("mouseenter", () => refreshStarVisuals(val));
+      btn.addEventListener("mouseleave", () => refreshStarVisuals(0));
+      btn.addEventListener("click", () => {
+        selectedStars = val;
+        refreshStarVisuals(0);
+        if (ratingStatus) ratingStatus.textContent = "";
+      });
+    });
+  }
+
+  if (submitRatingBtn) {
+    submitRatingBtn.addEventListener("click", () => {
+      if (selectedStars < 1) {
+        if (ratingStatus) ratingStatus.textContent = t("ratingNeedStar");
+        return;
+      }
+      ratingSum += selectedStars;
+      ratingCount += 1;
+      try {
+        localStorage.setItem("axis3d_rating_stats", JSON.stringify({ sum: ratingSum, count: ratingCount }));
+      } catch {
+        // Ignore storage errors
+      }
+      updateRatingSummary();
+      if (ratingStatus) {
+        const msg = t("ratingThanks").replace("{s}", String(selectedStars));
+        const note = ratingCommentInput && ratingCommentInput.value.trim() ? ` (“${ratingCommentInput.value.trim()}”)` : "";
+        ratingStatus.textContent = msg + note;
+      }
+      if (ratingCommentInput) ratingCommentInput.value = "";
+    });
+  }
+
+  // =========================================================================
+  // 8. LANGUAGE SWITCHER CONTROLLER
+  // =========================================================================
+
+  function applyLanguage(lang) {
+    currentLang = TRANSLATIONS[lang] ? lang : "en";
+    document.documentElement.lang = currentLang;
+
+    document.querySelectorAll(".lang-tab").forEach((tab) => {
+      const isActive = tab.dataset.lang === currentLang;
+      tab.classList.toggle("active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+    });
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      el.innerHTML = t(el.dataset.i18nHtml);
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      el.placeholder = t(el.dataset.i18nPlaceholder);
+    });
+
+    if (toggleSpinBtn) {
+      toggleSpinBtn.textContent = labAutoSpin ? t("autoRotateOn") : t("autoRotateOff");
+    }
+
+    renderOctants();
+    renderLabControls();
+    renderQuizQuestion();
+    updateRatingSummary();
+  }
+
+  document.querySelectorAll(".lang-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      applyLanguage(tab.dataset.lang);
+    });
+  });
+
+  // =========================================================================
+  // 7. MOBILE NAVIGATION DRAWER
+  // =========================================================================
+
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+
+  if (mobileMenuBtn && mobileDrawer) {
+    mobileMenuBtn.addEventListener("click", () => {
+      const open = mobileDrawer.classList.toggle("is-open");
+      mobileDrawer.hidden = !open;
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileDrawer.classList.remove("is-open");
+        mobileDrawer.hidden = true;
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // =========================================================================
+  // 8. ANIMATION LOOP & INITIALIZATION
+  // =========================================================================
+
+  function tick(time) {
+    renderHeroCapsule(time);
+    renderMiniIllustrations(time);
+    renderLabScene();
+    requestAnimationFrame(tick);
+  }
+
+  applyLanguage("en");
+  requestAnimationFrame(tick);
+})();
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axis3D Geometry — Interactive 3D Coordinate Geometry</title>
+  <meta name="description" content="Explore 3D Coordinate Geometry in English, Hindi, and Marathi with interactive octants, vectors, planes, spheres, and live spatial visualization." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP LANGUAGE SWITCHER STRIP (Connected glowing tab style matching reference) -->
+  <div class="lang-topbar">
+    <div class="container lang-topbar-inner">
+      <div class="lang-tabs" role="tablist" aria-label="Language selection">
+        <button class="lang-tab active" type="button" role="tab" aria-selected="true" data-lang="en">English</button>
+        <button class="lang-tab" type="button" role="tab" aria-selected="false" data-lang="hi">हिंदी</button>
+        <button class="lang-tab" type="button" role="tab" aria-selected="false" data-lang="mr">मराठी</button>
+      </div>
+      <div class="topbar-credit-pill" data-i18n="topbarCredit">Project by Arya Kaithal &amp; Yash Telgave</div>
+    </div>
+    <div class="lang-topbar-accent" aria-hidden="true"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- HERO / ABOVE-THE-FOLD SECTION -->
+    <section class="hero-canvas" id="top">
+      <div class="hero-bg-bottom-band" aria-hidden="true"></div>
+      <div class="sparkle-watermark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none">
+          <path d="M18 2C18.6 11.5 24.5 17.4 34 18C24.5 18.6 18.6 24.5 18 34C17.4 24.5 11.5 18.6 2 18C11.5 17.4 17.4 11.5 18 2Z" fill="rgba(255,255,255,0.85)" />
+        </svg>
+      </div>
+
+      <div class="container hero-container">
+        <!-- TOP NAVIGATION BAR -->
+        <header class="navbar" id="navbar">
+          <a href="#top" class="brand-lockup" aria-label="Axis3D Geometry Home">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 44 40" fill="none">
+                <defs>
+                  <linearGradient id="brandGrad" x1="4" y1="4" x2="40" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#27B09E" />
+                    <stop offset="100%" stop-color="#198395" />
+                  </linearGradient>
+                </defs>
+                <path d="M22 3L38 12V28L22 37L6 28V12L22 3Z" fill="url(#brandGrad)" />
+                <path d="M22 20V37M22 20L38 12M22 20L6 12" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="22" cy="20" r="2.6" fill="#FFFFFF" />
+                <path d="M9 22H14.5L17.5 16.5L21 25L24.5 18L27.5 22H35" stroke="rgba(255,255,255,0.85)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Axis3D</span>
+              <span class="brand-sub" data-i18n="brandSub">Geometry</span>
+            </span>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="#concepts" class="nav-link" data-i18n="navVision">Our Vision</a>
+            <a href="#lab" class="nav-link" data-i18n="navLab">3D Lab</a>
+            <a href="#formulas" class="nav-link" data-i18n="navFormulas">Formulas</a>
+            <a href="#practice" class="nav-link" data-i18n="navPractice">Practice</a>
+            <a href="#credits" class="nav-link" data-i18n="navRating">Rate &amp; Credits</a>
+          </nav>
+
+          <div class="nav-actions">
+            <a href="#lab" class="btn-primary-pill nav-cta" data-i18n="navCta">Launch 3D Sandbox</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+          <a href="#concepts" class="mobile-drawer-link" data-i18n="navVision">Our Vision</a>
+          <a href="#lab" class="mobile-drawer-link" data-i18n="navLab">3D Lab</a>
+          <a href="#formulas" class="mobile-drawer-link" data-i18n="navFormulas">Formulas</a>
+          <a href="#practice" class="mobile-drawer-link" data-i18n="navPractice">Practice</a>
+          <a href="#credits" class="mobile-drawer-link" data-i18n="navRating">Rate &amp; Credits</a>
+          <a href="#lab" class="btn-primary-pill mobile-drawer-cta" data-i18n="navCta">Launch 3D Sandbox</a>
+        </div>
+
+        <!-- STARTING PROJECT CREDITS BANNER -->
+        <div class="start-credits-bar" aria-label="Project Credits">
+          <div class="start-credit-item">
+            <span class="start-credit-label" data-i18n="creditProjectMode">Project Made By</span>
+            <strong class="start-credit-val">Arya Kaithal &amp; Yash Telgave</strong>
+          </div>
+          <div class="start-credit-divider" aria-hidden="true"></div>
+          <div class="start-credit-item">
+            <span class="start-credit-label" data-i18n="creditCreators">Creators</span>
+            <strong class="start-credit-val">Arya Kaithal &amp; Yash Telgave</strong>
+          </div>
+          <div class="start-credit-divider" aria-hidden="true"></div>
+          <div class="start-credit-item">
+            <span class="start-credit-label" data-i18n="creditHoster">Hosted By (Hoster)</span>
+            <strong class="start-credit-val">Arya Kaithal</strong>
+          </div>
+          <a href="#credits" class="start-credit-rate-link">
+            <span>★</span>
+            <span data-i18n="navRating">Rate &amp; Credits</span>
+          </a>
+        </div>
+
+        <!-- 3-COLUMN ASYMMETRIC HERO GRID -->
+        <div class="hero-grid">
+          <!-- LEFT COLUMN -->
+          <div class="hero-left">
+            <div class="hero-pill-badge">
+              <svg class="pill-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 2V10M10 10L17 14.5M10 10L3 14.5" stroke="#1E4B6E" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="10" cy="10" r="2.2" fill="#2879C0" />
+              </svg>
+              <span data-i18n="heroBadge">Spatial Analytics</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="hero-title-row">
+                <span data-i18n="heroTitle1">MASTER</span>
+                <span class="hero-inline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 52 44" fill="none">
+                    <path d="M26 5L35 10V20L26 25L17 20V10L26 5Z" fill="#1F2937" />
+                    <path d="M26 15V25M26 15L35 10M26 15L17 10" stroke="#D7E8F5" stroke-width="1.6" stroke-linecap="round" />
+                    <path d="M8 22C8 30 12 35 19 38L21 32C16 29 14 25 14 20" stroke="#1F2937" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M44 22C44 30 40 35 33 38L31 32C36 29 38 25 38 20" stroke="#1F2937" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </span>
+              <span class="hero-title-row hero-title-overlap" data-i18n="heroTitle2">3D SPACE</span>
+              <span class="hero-title-row" data-i18n="heroTitle3">NOW</span>
+            </h1>
+
+            <p class="hero-description" data-i18n="heroDesc">
+              Axis3D delivers intuitive interactive coordinate models and precision analytical geometry tools, connecting you to vectors, planes, and spatial surfaces.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#formulas" class="btn-primary-pill" data-i18n="heroCta">Discover Formulas</a>
+              <a href="#lab" class="btn-circle-arrow btn-circle-white" aria-label="Open interactive 3D Lab">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- CENTER COLUMN: Tall White Capsule + 2 Bottom Stat Chips -->
+          <div class="hero-center">
+            <div class="hero-capsule" id="heroCapsule">
+              <canvas id="hero3dCanvas" aria-label="Interactive 3D Coordinate Geometry Space"></canvas>
+              <div class="capsule-hud">
+                <span class="capsule-coord" id="heroCoordReadout">P(3, 4, 2)</span>
+                <span class="capsule-hint" data-i18n="dragOrbit">Drag to orbit</span>
+              </div>
+            </div>
+
+            <div class="center-stat-chips">
+              <div class="stat-chip">
+                <span class="stat-chip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3L21 7.5L12 12L3 7.5L12 3Z" fill="#1F3A52" />
+                    <path d="M6 10.5V15.5C6 17.2 8.7 19 12 19C15.3 19 18 17.2 18 15.5V10.5" stroke="#1F3A52" stroke-width="1.7" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="stat-chip-text">
+                  <strong data-i18n="chipOctantsTitle">8 Zones</strong>
+                  <span data-i18n="chipOctantsSub">Spatial Octants</span>
+                </div>
+              </div>
+
+              <div class="stat-chip">
+                <span class="stat-chip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" fill="#1F3A52" />
+                    <path d="M12 12V6.5M12 12L16.5 14.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="stat-chip-text">
+                  <strong data-i18n="chipAxisTitle">3-Axis</strong>
+                  <span data-i18n="chipAxisSub">X, Y, Z Precision</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Top Bento Stats Cluster + Featured Panel -->
+          <div class="hero-right">
+            <div class="bento-stats">
+              <div class="bento-tile bento-tile-tall">
+                <div class="bento-tall-label">
+                  <strong>3D</strong>
+                  <span data-i18n="bentoAtlas">ATLAS</span>
+                </div>
+                <div class="bento-trophy" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <defs>
+                      <linearGradient id="trophyGrad" x1="8" y1="6" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#2FA6B2" />
+                        <stop offset="100%" stop-color="#1E5F8A" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M12 8H28V17C28 21.4 24.4 25 20 25C15.6 25 12 21.4 12 17V8Z" fill="url(#trophyGrad)" />
+                    <path d="M12 11H7.5C7.5 15 9.5 17.5 12 18M28 11H32.5C32.5 15 30.5 17.5 28 18" stroke="#2B8A9E" stroke-width="2" stroke-linecap="round" />
+                    <path d="M20 25V31M14 33H26" stroke="#1E5F8A" stroke-width="2.6" stroke-linecap="round" />
+                    <circle cx="20" cy="15.5" r="2.8" fill="#FFFFFF" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="bento-tile">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3V21M7 7C9.5 5 14.5 5 17 7M8 12C10 10.5 14 10.5 16 12M9.5 16.5C11 15.5 13 15.5 14.5 16.5" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" />
+                    <circle cx="12" cy="4.5" r="1.8" fill="#1F2937" />
+                  </svg>
+                </span>
+                <div class="bento-copy">
+                  <strong>12+</strong>
+                  <span data-i18n="bentoTheorems">Core Theorems</span>
+                </div>
+              </div>
+
+              <div class="bento-tile">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="7" width="16" height="12" rx="2.5" fill="#1F2937" />
+                    <path d="M9 7V5.5C9 4.7 9.7 4 10.5 4H13.5C14.3 4 15 4.7 15 5.5V7" stroke="#1F2937" stroke-width="1.7" />
+                    <path d="M12 10.5V15.5M9.5 13H14.5" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="bento-copy">
+                  <strong data-i18n="bentoLabTitle">3D Lab</strong>
+                  <span data-i18n="bentoLabSub">Live Plotter</span>
+                </div>
+              </div>
+
+              <div class="bento-tile">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 4L20 9L12 14L4 9L12 4Z" fill="#1F2937" />
+                    <path d="M4 14L12 19L20 14" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div class="bento-copy">
+                  <strong>300+</strong>
+                  <span data-i18n="bentoProofs">Vector Proofs</span>
+                </div>
+              </div>
+
+              <div class="bento-tile">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 4L19 8V16L12 20L5 16V8L12 4Z" stroke="#1F2937" stroke-width="1.8" />
+                    <circle cx="12" cy="12" r="2.5" fill="#1F2937" />
+                  </svg>
+                </span>
+                <div class="bento-copy">
+                  <strong>60fps</strong>
+                  <span data-i18n="bentoMesh">Interactive Mesh</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="#lab" class="featured-organ-card" data-mode="vectors" aria-label="Explore Vectors & Planes in 3D Lab">
+              <div class="featured-concave-bg" aria-hidden="true">
+                <svg viewBox="0 0 380 350" preserveAspectRatio="none">
+                  <path d="M 38 0 H 356 Q 380 0 380 24 V 326 Q 380 350 356 350 H 24 Q 0 350 6 322 C 34 252 38 175 16 74 C 10 42 18 0 38 0 Z" fill="rgba(241, 246, 251, 0.88)" />
+                </svg>
+              </div>
+              <div class="featured-visual">
+                <canvas class="mini-3d-canvas" data-shape="vector-plane" width="280" height="260" aria-hidden="true"></canvas>
+              </div>
+              <h2 class="featured-card-title" data-i18n="cardVectors">Vectors &amp; Planes</h2>
+            </a>
+          </div>
+        </div>
+
+        <!-- BOTTOM 3-CARD SPECIALTY ROW -->
+        <div class="specialty-row">
+          <a href="#lab" class="specialty-card specialty-card-light" data-mode="distance">
+            <div class="specialty-visual">
+              <canvas class="mini-3d-canvas" data-shape="distance-line" width="160" height="150" aria-hidden="true"></canvas>
+            </div>
+            <div class="specialty-content">
+              <span class="btn-circle-arrow btn-circle-muted" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3 data-i18n-html="cardDistance">Distance &amp;<br />Lines</h3>
+            </div>
+          </a>
+
+          <a href="#lab" class="specialty-card specialty-card-light" data-mode="sphere">
+            <div class="specialty-visual">
+              <canvas class="mini-3d-canvas" data-shape="sphere-octant" width="160" height="150" aria-hidden="true"></canvas>
+            </div>
+            <div class="specialty-content">
+              <span class="btn-circle-arrow btn-circle-mint" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3 data-i18n-html="cardSpheres">Spheres &amp;<br />Octants</h3>
+            </div>
+          </a>
+
+          <a href="#lab" class="specialty-card specialty-card-steel" data-mode="planes">
+            <div class="specialty-visual">
+              <canvas class="mini-3d-canvas" data-shape="intersect-planes" width="160" height="150" aria-hidden="true"></canvas>
+            </div>
+            <div class="specialty-content">
+              <span class="btn-circle-arrow btn-circle-white" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3 data-i18n-html="cardPlanes">Planes &amp;<br />Angles</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CORE CONCEPTS OVERVIEW -->
+    <section class="section-band section-concepts" id="concepts">
+      <div class="container">
+        <div class="section-header">
+          <div class="hero-pill-badge">
+            <span class="badge-dot"></span>
+            <span data-i18n="conceptsBadge">Foundation of 3D Space</span>
+          </div>
+          <h2 class="section-title" data-i18n="conceptsTitle">How Three Axes Define Every Point</h2>
+          <p class="section-subtitle" data-i18n="conceptsSub">
+            Three mutually perpendicular axes — X (width), Y (height), and Z (depth) — meet at the origin O(0, 0, 0) and divide space into eight distinct octants.
+          </p>
+        </div>
+
+        <div class="octant-grid" id="octantGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE 3D COORDINATE LAB -->
+    <section class="section-band section-lab" id="lab">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <div class="hero-pill-badge">
+              <span class="badge-dot"></span>
+              <span data-i18n="labBadge">Interactive 3D Lab</span>
+            </div>
+            <h2 class="section-title" data-i18n="labTitle">Visualize &amp; Compute in Real Time</h2>
+          </div>
+          <div class="lab-mode-tabs" role="tablist" aria-label="3D Geometry Modes">
+            <button class="mode-tab active" type="button" role="tab" aria-selected="true" data-mode="vectors" data-i18n="tabVectors">Vectors &amp; Points</button>
+            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="distance" data-i18n="tabDistance">Distance &amp; Lines</button>
+            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="planes" data-i18n="tabPlanes">Planes &amp; Angles</button>
+            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="sphere" data-i18n="tabSphere">Spheres &amp; Octants</button>
+          </div>
+        </div>
+
+        <div class="lab-workspace">
+          <div class="lab-viewport-card">
+            <div class="lab-viewport-bar">
+              <div class="viewport-badges">
+                <span class="axis-tag axis-x" data-i18n="axisX">X-Axis</span>
+                <span class="axis-tag axis-y" data-i18n="axisY">Y-Axis</span>
+                <span class="axis-tag axis-z" data-i18n="axisZ">Z-Axis</span>
+              </div>
+              <div class="viewport-actions">
+                <button class="btn-ghost-sm" id="zoomInBtn" type="button" aria-label="Zoom in">+</button>
+                <button class="btn-ghost-sm" id="zoomOutBtn" type="button" aria-label="Zoom out">−</button>
+                <button class="btn-ghost-sm" id="resetViewBtn" type="button" data-i18n="resetView">Reset View</button>
+                <button class="btn-ghost-sm" id="toggleSpinBtn" type="button">Auto-Rotate: On</button>
+              </div>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="lab3dCanvas" aria-label="Interactive 3D Geometry Plotter"></canvas>
+              <div class="canvas-gesture-tip" data-i18n="gestureTip">Drag to orbit • Scroll or pinch to zoom</div>
+            </div>
+          </div>
+
+          <div class="lab-controls-card">
+            <div class="controls-panel" id="labControlsBody"></div>
+            <div class="live-readouts" id="labReadouts"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FORMULA REFERENCE BENTO -->
+    <section class="section-band section-formulas" id="formulas">
+      <div class="container">
+        <div class="section-header">
+          <div class="hero-pill-badge">
+            <span class="badge-dot"></span>
+            <span data-i18n="formulasBadge">Analytical Reference</span>
+          </div>
+          <h2 class="section-title" data-i18n="formulasTitle">Essential 3D Coordinate Formulas</h2>
+          <p class="section-subtitle" data-i18n="formulasSub">
+            Every core theorem from Euclidean distance to plane intersections, formatted for quick mastery on desktop and mobile.
+          </p>
+        </div>
+
+        <div class="formula-grid">
+          <article class="formula-card">
+            <div class="formula-card-top">
+              <span class="formula-tag" data-i18n="f1Tag">Distance</span>
+              <span class="formula-badge-num">01</span>
+            </div>
+            <h3 data-i18n="f1Title">Distance Between Two Points</h3>
+            <div class="formula-math">d = √[(x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²]</div>
+            <p data-i18n="f1Desc">Measures the straight-line Euclidean length between P(x₁, y₁, z₁) and Q(x₂, y₂, z₂) across all three spatial dimensions.</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-card-top">
+              <span class="formula-tag" data-i18n="f2Tag">Division</span>
+              <span class="formula-badge-num">02</span>
+            </div>
+            <h3 data-i18n="f2Title">Section &amp; Midpoint Formula</h3>
+            <div class="formula-math">R = ((mx₂ + nx₁)/(m+n), (my₂ + ny₁)/(m+n), (mz₂ + nz₁)/(m+n))</div>
+            <p data-i18n="f2Desc">Finds point R dividing segment PQ internally in ratio m : n. When m = n = 1, it yields the midpoint M.</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-card-top">
+              <span class="formula-tag" data-i18n="f3Tag">Orientation</span>
+              <span class="formula-badge-num">03</span>
+            </div>
+            <h3 data-i18n="f3Title">Direction Cosines &amp; Identity</h3>
+            <div class="formula-math">l = cos α,  m = cos β,  n = cos γ  |  l² + m² + n² = 1</div>
+            <p data-i18n="f3Desc">Cosines of angles made by a directed vector with +X, +Y, and +Z axes uniquely specify its 3D direction.</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-card-top">
+              <span class="formula-tag" data-i18n="f4Tag">Lines</span>
+              <span class="formula-badge-num">04</span>
+            </div>
+            <h3 data-i18n="f4Title">Symmetric Line Equation</h3>
+            <div class="formula-math">(x − x₁)/a = (y − y₁)/b = (z − z₁)/c</div>
+            <p data-i18n="f4Desc">Defines a 3D line passing through (x₁, y₁, z₁) parallel to direction ratios ⟨a, b, c⟩.</p>
+          </article>
+
+          <article class="formula-card formula-card-accent">
+            <div class="formula-card-top">
+              <span class="formula-tag" data-i18n="f5Tag">Planes</span>
+              <span class="formula-badge-num">05</span>
+            </div>
+            <h3 data-i18n="f5Title">General Equation of a Plane</h3>
+            <div class="formula-math">Ax + By + Cz + D = 0</div>
+            <p data-i18n-html="f5Desc">Represents a flat 2D surface in 3D space whose normal vector is <span class="vec-sym">n</span> = A<span class="vec-hat">i</span> + B<span class="vec-hat">j</span> + C<span class="vec-hat">k</span>.</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-card-top">
+              <span class="formula-tag" data-i18n="f6Tag">Spheres</span>
+              <span class="formula-badge-num">06</span>
+            </div>
+            <h3 data-i18n="f6Title">Standard Equation of a Sphere</h3>
+            <div class="formula-math">(x − h)² + (y − k)² + (z − l)² = r²</div>
+            <p data-i18n="f6Desc">Locus of all points in 3D space at fixed radius r from center C(h, k, l).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE PRACTICE QUIZ -->
+    <section class="section-band section-practice" id="practice">
+      <div class="container">
+        <div class="practice-shell">
+          <div class="practice-intro">
+            <div class="hero-pill-badge">
+              <span class="badge-dot"></span>
+              <span data-i18n="quizBadge">Quick Check</span>
+            </div>
+            <h2 class="section-title" data-i18n="quizTitle">Test Your 3D Intuition</h2>
+            <p class="section-subtitle" data-i18n="quizSub">
+              Solve bite-sized coordinate geometry problems to sharpen your spatial reasoning.
+            </p>
+            <div class="quiz-score-box">
+              <span data-i18n="quizScoreLabel">Score</span>
+              <strong id="quizScore">0 / 0</strong>
+            </div>
+          </div>
+
+          <div class="quiz-card" id="quizCard">
+            <div class="quiz-progress" id="quizProgress">Question 1 of 4</div>
+            <h3 class="quiz-question" id="quizQuestion">Loading question...</h3>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+            <div class="quiz-footer">
+              <button class="btn-primary-pill" id="nextQuestionBtn" type="button" disabled>Next Question</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 5-STAR RATING SYSTEM & CREATOR/HOSTER CREDITS -->
+    <section class="section-band section-credits" id="credits">
+      <div class="container">
+        <div class="credits-rating-grid">
+          <!-- 5-Star Interactive Rating System -->
+          <div class="rating-card">
+            <div class="hero-pill-badge">
+              <span class="badge-dot"></span>
+              <span data-i18n="ratingBadge">Community Feedback</span>
+            </div>
+            <h2 class="rating-title" data-i18n="ratingTitle">Rate This 3D Geometry Project</h2>
+            <p class="rating-sub" data-i18n="ratingSub">Tap a star to share your 5-star rating for this interactive learning experience.</p>
+
+            <div class="rating-summary">
+              <div class="rating-avg-num" id="ratingAvgNum">4.9</div>
+              <div class="rating-avg-meta">
+                <div class="rating-static-stars" id="ratingStaticStars" aria-hidden="true">★★★★★</div>
+                <span id="ratingCountText">Based on 24 ratings</span>
+              </div>
+            </div>
+
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Rate from 1 to 5 stars">
+              <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+              <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+              <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+              <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+              <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+            </div>
+
+            <div class="rating-feedback-row">
+              <input type="text" id="ratingCommentInput" class="rating-input" placeholder="Optional quick feedback..." data-i18n-placeholder="ratingPlaceholder" maxlength="140" />
+              <button type="button" id="submitRatingBtn" class="btn-primary-pill" data-i18n="ratingSubmit">Submit Rating</button>
+            </div>
+            <div class="rating-status" id="ratingStatus" aria-live="polite"></div>
+          </div>
+
+          <!-- Creator & Hoster Credits Card -->
+          <div class="creators-card">
+            <div class="credits-header-badge">
+              <span data-i18n="creditsBadge">Project Credits</span>
+            </div>
+            <h2 class="creators-title" data-i18n="creditsTitle">Built &amp; Hosted With Precision</h2>
+
+            <div class="credit-items">
+              <div class="credit-item">
+                <span class="credit-label" data-i18n="creditProjectMode">Project Made By</span>
+                <strong class="credit-value">Arya Kaithal &amp; Yash Telgave</strong>
+              </div>
+              <div class="credit-item">
+                <span class="credit-label" data-i18n="creditCreators">Creators</span>
+                <strong class="credit-value">Arya Kaithal &amp; Yash Telgave</strong>
+              </div>
+              <div class="credit-item">
+                <span class="credit-label" data-i18n="creditHoster">Hosted By (Hoster)</span>
+                <strong class="credit-value">Arya Kaithal</strong>
+              </div>
+            </div>
+
+            <p class="creators-note" data-i18n="creditsNote">
+              Available in English, हिंदी (Hindi), and मराठी (Marathi) for desktop and mobile learners.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-name">Axis3D</span>
+          <span class="footer-tagline" data-i18n="footerCredit">
+            Project made by Arya Kaithal &amp; Yash Telgave • Hosted by Arya Kaithal
+          </span>
+        </div>
+        <div class="footer-links">
+          <a href="#top" data-i18n="footerHome">Home</a>
+          <a href="#concepts" data-i18n="footerOctants">Octants</a>
+          <a href="#lab" data-i18n="navLab">3D Lab</a>
+          <a href="#formulas" data-i18n="navFormulas">Formulas</a>
+          <a href="#credits" data-i18n="navRating">Rate &amp; Credits</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+/* ==========================================================================
+   Axis3D Geometry — Responsive UI Stylesheet (PC & Mobile)
+   Inspired by Aethel Health UI aesthetic: airy ice-blue gradients,
+   frosted glass bento cards, full-capsule centerpiece & emerald 3D accents.
+   ========================================================================== */
+
+:root {
+  --sky-top: #b8d8ef;
+  --sky-mid: #d7e8f5;
+  --sky-light: #f3f9fd;
+  --band-white: #f2f6fa;
+  --card-frosted: rgba(242, 246, 251, 0.92);
+  --card-border: rgba(255, 255, 255, 0.95);
+  --steel-start: #4b769c;
+  --steel-end: #6792b5;
+
+  --azure: #2879c0;
+  --azure-hover: #1f66a6;
+  --teal-brand: #1e8c93;
+  --emerald-mint: #3fd2a4;
+  --jade: #2bb68a;
+  --cyan-glow: #45a7c6;
+  --neon-mint: #5ce66e;
+  --muted-circle: #b2bcc6;
+
+  --ink-dark: #1a232e;
+  --ink-body: #2d3748;
+  --ink-muted: #4b5563;
+  --white: #ffffff;
+
+  --shadow-soft: 0 10px 28px rgba(24, 58, 92, 0.08);
+  --shadow-capsule: 0 22px 48px rgba(32, 78, 122, 0.14);
+  --shadow-chip: 0 6px 18px rgba(24, 58, 92, 0.07);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Devanagari", ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-body);
+  background: var(--band-white);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ==========================================================================
+   TOP LANGUAGE SWITCHER TAB BAR (Connected glowing tabs matching reference)
+   ========================================================================== */
+
+.lang-topbar {
+  background: #07080b;
+  padding-top: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.lang-topbar-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lang-tabs {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.lang-tab {
+  position: relative;
+  padding: 9px 22px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  background: #17191f;
+  color: #b5bcc8;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lang-tab:hover:not(.active) {
+  color: #ffffff;
+  background: #1f232c;
+}
+
+.lang-tab.active {
+  background: linear-gradient(180deg, rgba(220, 26, 26, 0.34) 0%, rgba(128, 12, 12, 0.56) 100%);
+  border-color: #ff2626;
+  color: #ff3b3b;
+  box-shadow: 0 -2px 16px rgba(255, 38, 38, 0.35), inset 0 1px 0 rgba(255, 110, 110, 0.25);
+  z-index: 2;
+}
+
+.lang-topbar-accent {
+  height: 4px;
+  background: linear-gradient(90deg, #b80c0c 0%, #dc1919 50%, #b80c0c 100%);
+  box-shadow: 0 2px 10px rgba(220, 25, 25, 0.4);
+}
+
+.topbar-credit-pill {
+  margin-bottom: 8px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d6dde8;
+  font-size: 0.76rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Vector math typography helpers (avoids missing combining arrow glyphs) */
+.vec-sym,
+.vec-hat {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  font-style: italic;
+  padding-top: 4px;
+}
+
+.vec-sym::before {
+  content: "→";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.75);
+  font-style: normal;
+  line-height: 1;
+}
+
+.vec-hat::before {
+  content: "^";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.85);
+  font-style: normal;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   HERO / ABOVE-THE-FOLD CANVAS
+   ========================================================================== */
+
+.hero-canvas {
+  position: relative;
+  padding-top: 22px;
+  padding-bottom: 40px;
+  background:
+    radial-gradient(circle at 72% 18%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 44%),
+    radial-gradient(circle at 18% 68%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 48%),
+    linear-gradient(135deg, #b3d5ee 0%, #cde4f5 44%, #e5f1fa 74%, #c6e1f4 100%);
+  overflow: hidden;
+}
+
+.hero-bg-bottom-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 112px;
+  background: linear-gradient(180deg, rgba(242, 246, 250, 0.92) 0%, #f2f6fa 100%);
+  z-index: 1;
+}
+
+.sparkle-watermark {
+  position: absolute;
+  right: 26px;
+  bottom: 16px;
+  width: 30px;
+  height: 30px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 3;
+}
+
+/* ==========================================================================
+   TOP NAVIGATION BAR
+   ========================================================================== */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+/* Starting Project Credits Banner */
+.start-credits-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding: 10px 18px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-chip);
+}
+
+.start-credit-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.start-credit-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--teal-brand);
+}
+
+.start-credit-val {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.start-credit-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(26, 35, 46, 0.14);
+}
+
+.start-credit-rate-link {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.start-credit-rate-link:hover {
+  background: rgba(245, 158, 11, 0.24);
+  transform: translateY(-1px);
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 38px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.02;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.38rem;
+  letter-spacing: -0.02em;
+  color: var(--ink-dark);
+}
+
+.brand-sub {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-body);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.nav-link:hover {
+  color: var(--azure);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-primary-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--azure);
+  color: var(--white);
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(40, 121, 192, 0.24);
+  transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-primary-pill:hover {
+  background: var(--azure-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(40, 121, 192, 0.3);
+}
+
+.btn-primary-pill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mobile-menu-btn {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+}
+
+.mobile-menu-btn span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink-dark);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.mobile-menu-btn[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-btn[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-btn[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-soft);
+}
+
+.mobile-drawer.is-open {
+  display: flex;
+}
+
+.mobile-drawer-link {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.mobile-drawer-link:hover {
+  background: rgba(40, 121, 192, 0.08);
+  color: var(--azure);
+}
+
+.mobile-drawer-cta {
+  margin-top: 6px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   HERO 3-COLUMN ASYMMETRIC COMPOSITION
+   ========================================================================== */
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.98fr 1.06fr;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Left Column */
+.hero-left {
+  position: relative;
+  z-index: 4;
+  padding-top: 12px;
+}
+
+.hero-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  background: rgba(244, 248, 252, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-chip);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  margin-bottom: 18px;
+}
+
+.pill-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--jade);
+}
+
+.hero-title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.65rem, 4.4vw, 4.1rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  color: var(--white);
+  text-transform: uppercase;
+  text-shadow: 0 6px 24px rgba(34, 88, 138, 0.08);
+}
+
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-title-overlap {
+  margin-right: -34px;
+}
+
+.hero-inline-icon {
+  display: inline-flex;
+  width: 48px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.hero-description {
+  margin: 0 0 24px;
+  max-width: 345px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-body);
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-circle-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-circle-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-circle-white {
+  background: var(--white);
+  color: var(--ink-dark);
+  box-shadow: var(--shadow-chip);
+}
+
+.btn-circle-muted {
+  background: var(--muted-circle);
+  color: var(--ink-dark);
+}
+
+.btn-circle-mint {
+  background: var(--neon-mint);
+  color: var(--ink-dark);
+}
+
+/* Center Column: White Capsule + Bottom Chips */
+.hero-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.hero-capsule {
+  position: relative;
+  width: min(100%, 336px);
+  height: 445px;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(circle at 50% 38%, #ffffff 0%, #f5f9fd 100%);
+  box-shadow: var(--shadow-capsule);
+  border: 3px solid rgba(255, 255, 255, 0.96);
+  overflow: hidden;
+}
+
+#hero3dCanvas {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+#hero3dCanvas:active {
+  cursor: grabbing;
+}
+
+.capsule-hud {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.capsule-coord {
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(242, 246, 251, 0.92);
+  border: 1px solid rgba(40, 121, 192, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.capsule-hint {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.center-stat-chips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: -16px;
+  margin-left: 64px;
+  position: relative;
+  z-index: 5;
+}
+
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  background: rgba(244, 248, 252, 0.95);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-chip);
+}
+
+.stat-chip-icon {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-chip-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.stat-chip-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.stat-chip-text strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.stat-chip-text span {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* Right Column: Bento Cluster + Featured Organ Panel */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 3;
+}
+
+.bento-stats {
+  display: grid;
+  grid-template-columns: 0.72fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 8px;
+}
+
+.bento-tile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(244, 248, 252, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-chip);
+}
+
+.bento-tile-tall {
+  grid-row: 1 / 3;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 10px 8px;
+}
+
+.bento-tall-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.bento-tall-label strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+}
+
+.bento-tall-label span {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.bento-trophy {
+  width: 34px;
+  height: 34px;
+}
+
+.bento-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.bento-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.bento-copy strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.bento-copy span {
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Featured Card with Concave Curve */
+.featured-organ-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 332px;
+  padding: 18px 20px 22px;
+  transition: transform 0.24s ease;
+}
+
+.featured-organ-card:hover {
+  transform: translateY(-3px);
+}
+
+.featured-concave-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  filter: drop-shadow(0 12px 26px rgba(24, 58, 92, 0.08));
+}
+
+.featured-concave-bg svg {
+  width: 100%;
+  height: 100%;
+}
+
+.featured-visual {
+  position: relative;
+  z-index: 1;
+  width: 250px;
+  height: 235px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featured-visual canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.featured-card-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  text-align: center;
+}
+
+/* ==========================================================================
+   BOTTOM 3-CARD SPECIALTY ROW
+   ========================================================================== */
+
+.specialty-row {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 26px;
+}
+
+.specialty-card {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 162px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.specialty-card:hover {
+  transform: translateY(-4px);
+}
+
+.specialty-card:hover .btn-circle-arrow {
+  transform: translate(2px, -2px);
+}
+
+.specialty-card-light {
+  background: var(--card-frosted);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.specialty-card-steel {
+  background: linear-gradient(135deg, var(--steel-start) 0%, var(--steel-end) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 14px 32px rgba(45, 79, 112, 0.22);
+  color: var(--white);
+}
+
+.specialty-visual {
+  flex: 0 0 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.specialty-visual canvas {
+  width: 140px;
+  height: 130px;
+}
+
+.specialty-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  text-align: right;
+}
+
+.specialty-content h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.specialty-card-light h3 {
+  color: var(--ink-dark);
+}
+
+.specialty-card-steel h3 {
+  color: var(--white);
+}
+
+/* ==========================================================================
+   LOWER INTERACTIVE SECTIONS (OCTANTS, 3D LAB, FORMULAS, PRACTICE)
+   ========================================================================== */
+
+.section-band {
+  padding: 72px 0;
+  background: var(--band-white);
+}
+
+.section-lab {
+  background: linear-gradient(180deg, #f2f6fa 0%, #e8f2fa 50%, #f2f6fa 100%);
+}
+
+.section-header {
+  max-width: 660px;
+  margin-bottom: 36px;
+}
+
+.section-header-row {
+  max-width: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--ink-dark);
+}
+
+.section-subtitle {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+/* Octants Explorer Grid */
+.octant-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.octant-card {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  border: 1px solid rgba(40, 121, 192, 0.1);
+  box-shadow: var(--shadow-chip);
+  text-align: left;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.octant-card:hover,
+.octant-card.is-active {
+  transform: translateY(-2px);
+  border-color: var(--azure);
+  box-shadow: 0 12px 24px rgba(40, 121, 192, 0.14);
+}
+
+.octant-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.octant-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--ink-dark);
+}
+
+.octant-signs {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(63, 210, 164, 0.16);
+  color: #13795b;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.octant-example {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--azure);
+  margin-bottom: 4px;
+}
+
+.octant-desc {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* Interactive 3D Lab */
+.lab-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mode-tab {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(40, 121, 192, 0.18);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+
+.mode-tab:hover {
+  border-color: var(--azure);
+  color: var(--azure);
+}
+
+.mode-tab.active {
+  background: var(--azure);
+  border-color: var(--azure);
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(40, 121, 192, 0.22);
+}
+
+.lab-workspace {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.lab-viewport-card,
+.lab-controls-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 20px;
+}
+
+.lab-viewport-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lab-viewport-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.viewport-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.axis-tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.axis-x {
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+}
+
+.axis-y {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+.axis-z {
+  background: rgba(40, 121, 192, 0.14);
+  color: #1d5b93;
+}
+
+.viewport-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-ghost-sm {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(26, 35, 46, 0.14);
+  background: var(--band-white);
+  color: var(--ink-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.btn-ghost-sm:hover {
+  border-color: var(--azure);
+  color: var(--azure);
+}
+
+.lab-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eef5fc 100%);
+  border: 1px solid rgba(40, 121, 192, 0.1);
+  overflow: hidden;
+}
+
+#lab3dCanvas {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+#lab3dCanvas:active {
+  cursor: grabbing;
+}
+
+.canvas-gesture-tip {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.86);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.lab-controls-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.control-group-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.slider-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.slider-row {
+  display: grid;
+  grid-template-columns: 74px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+}
+
+.slider-row label {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--azure);
+  height: 6px;
+}
+
+.slider-val {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--azure);
+  text-align: right;
+}
+
+.live-readouts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(26, 35, 46, 0.08);
+}
+
+.readout-box {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--band-white);
+}
+
+.readout-box.full {
+  grid-column: 1 / -1;
+}
+
+.readout-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+
+.readout-value {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  word-break: break-word;
+}
+
+/* Formulas Bento Grid */
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.formula-card {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  border: 1px solid rgba(40, 121, 192, 0.1);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formula-card-accent {
+  background: linear-gradient(135deg, var(--steel-start) 0%, var(--steel-end) 100%);
+  color: var(--white);
+}
+
+.formula-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.formula-tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(40, 121, 192, 0.1);
+  color: var(--azure);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.formula-card-accent .formula-tag {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--white);
+}
+
+.formula-badge-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.65;
+}
+
+.formula-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.formula-math {
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: var(--band-white);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  overflow-x: auto;
+}
+
+.formula-card-accent .formula-math {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--white);
+}
+
+.formula-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.formula-card-accent p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Practice Quiz Section */
+.practice-shell {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #cde4f5 0%, #eaf4fc 100%);
+  box-shadow: var(--shadow-soft);
+}
+
+.quiz-score-box {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-chip);
+}
+
+.quiz-score-box span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.quiz-score-box strong {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  color: var(--azure);
+}
+
+.quiz-card {
+  padding: 26px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-soft);
+}
+
+.quiz-progress {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--teal-brand);
+  margin-bottom: 8px;
+}
+
+.quiz-question {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  color: var(--ink-dark);
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.quiz-option {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(40, 121, 192, 0.18);
+  background: var(--band-white);
+  color: var(--ink-dark);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--azure);
+  background: #e9f2fb;
+}
+
+.quiz-option.is-correct {
+  background: rgba(63, 210, 164, 0.22);
+  border-color: var(--jade);
+  color: #0b5d44;
+}
+
+.quiz-option.is-wrong {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+.quiz-feedback {
+  min-height: 24px;
+  margin-top: 14px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-body);
+}
+
+.quiz-footer {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   5-STAR RATING SYSTEM & CREATOR / HOSTER CREDITS
+   ========================================================================== */
+
+.section-credits {
+  padding-top: 24px;
+  padding-bottom: 68px;
+}
+
+.credits-rating-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.rating-card,
+.creators-card {
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.rating-card {
+  background: var(--white);
+  border: 1px solid rgba(40, 121, 192, 0.12);
+}
+
+.rating-title,
+.creators-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+}
+
+.rating-sub {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--band-white);
+  margin-bottom: 18px;
+}
+
+.rating-avg-num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--azure);
+}
+
+.rating-static-stars {
+  color: #f59e0b;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+}
+
+.rating-avg-meta span {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.star-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.star-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(26, 35, 46, 0.12);
+  background: var(--band-white);
+  color: #cbd5e1;
+  font-size: 1.55rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.star-btn:hover,
+.star-btn.is-hovered,
+.star-btn.is-selected {
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.1);
+  transform: translateY(-2px);
+}
+
+.rating-feedback-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.rating-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(26, 35, 46, 0.16);
+  background: var(--band-white);
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--ink-dark);
+}
+
+.rating-input:focus {
+  outline: 2px solid rgba(40, 121, 192, 0.3);
+  border-color: var(--azure);
+}
+
+.rating-status {
+  min-height: 22px;
+  margin-top: 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--teal-brand);
+}
+
+.creators-card {
+  background: linear-gradient(135deg, var(--steel-start) 0%, var(--steel-end) 100%);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.creators-card .creators-title {
+  color: var(--white);
+}
+
+.credits-header-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 6px 13px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.credit-items {
+  display: grid;
+  gap: 12px;
+}
+
+.credit-item {
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.credit-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.credit-value {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.creators-note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Footer */
+.site-footer {
+  padding: 28px 0 36px;
+  background: var(--white);
+  border-top: 1px solid rgba(26, 35, 46, 0.08);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-tagline {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-body);
+}
+
+.footer-links a:hover {
+  color: var(--azure);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .container {
+    padding: 0 22px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 24px;
+  }
+
+  .hero-left {
+    grid-column: 1 / 2;
+  }
+
+  .hero-title-overlap {
+    margin-right: 0;
+  }
+
+  .hero-center {
+    grid-column: 2 / 3;
+  }
+
+  .center-stat-chips {
+    margin-left: 0;
+  }
+
+  .hero-right {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .featured-organ-card {
+    height: 290px;
+    border-radius: var(--radius-md);
+    background: var(--card-frosted);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .featured-concave-bg {
+    display: none;
+  }
+
+  .specialty-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .specialty-row > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .octant-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lab-workspace,
+  .practice-shell,
+  .credits-rating-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .formula-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .lang-topbar-inner {
+    justify-content: center;
+  }
+
+  .topbar-credit-pill {
+    display: none;
+  }
+
+  .lang-tabs {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .lang-tab {
+    flex: 1;
+    padding: 8px 10px 7px;
+    font-size: 0.84rem;
+    text-align: center;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero-canvas {
+    padding-top: 16px;
+    padding-bottom: 28px;
+  }
+
+  .hero-bg-bottom-band {
+    height: 70px;
+  }
+
+  .navbar {
+    margin-bottom: 14px;
+  }
+
+  .start-credits-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+  }
+
+  .start-credit-divider {
+    display: none;
+  }
+
+  .start-credit-rate-link {
+    margin-left: 0;
+  }
+
+  .nav-links,
+  .nav-cta {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .hero-left,
+  .hero-center,
+  .hero-right {
+    grid-column: 1 / -1;
+  }
+
+  .hero-left {
+    padding-top: 0;
+  }
+
+  .hero-title {
+    font-size: clamp(2.35rem, 11vw, 3.1rem);
+  }
+
+  .hero-inline-icon {
+    width: 38px;
+    height: 32px;
+  }
+
+  .hero-description {
+    max-width: none;
+    font-size: 0.94rem;
+  }
+
+  .hero-capsule {
+    width: min(100%, 300px);
+    height: 360px;
+  }
+
+  .center-stat-chips {
+    width: 100%;
+    flex-wrap: wrap;
+    margin-top: -12px;
+    margin-left: 0;
+  }
+
+  .stat-chip {
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+
+  .hero-right {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-stats {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .bento-tile-tall {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    flex-direction: row;
+    padding: 10px 14px;
+  }
+
+  .bento-tall-label {
+    text-align: left;
+  }
+
+  .featured-organ-card {
+    height: 260px;
+  }
+
+  .featured-visual {
+    width: 210px;
+    height: 180px;
+  }
+
+  .specialty-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .specialty-card {
+    min-height: 138px;
+    padding: 14px 16px;
+  }
+
+  .specialty-visual {
+    flex: 0 0 112px;
+  }
+
+  .specialty-visual canvas {
+    width: 112px;
+    height: 104px;
+  }
+
+  .section-band {
+    padding: 48px 0;
+  }
+
+  .octant-grid,
+  .formula-grid,
+  .quiz-options,
+  .live-readouts {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-canvas-wrap {
+    height: 320px;
+  }
+
+  .practice-shell {
+    padding: 20px;
+  }
+
+  .slider-row {
+    grid-template-columns: 82px 1fr 40px;
+  }
+
+  .rating-feedback-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .star-picker {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
