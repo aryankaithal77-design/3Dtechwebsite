@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axis3D Geometry — Interactive 3D Coordinate Geometry</title>
+  <meta name="description" content="Explore 3D Coordinate Geometry in English, Hindi, and Marathi with interactive octants, vectors, planes, spheres, and live spatial visualization." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP LANGUAGE SWITCHER STRIP (Connected glowing tab style matching reference) -->
+  <div class="lang-topbar">
+    <div class="container lang-topbar-inner">
+      <div class="lang-tabs" role="tablist" aria-label="Language selection">
+        <button class="lang-tab active" type="button" role="tab" aria-selected="true" data-lang="en">English</button>
+        <button class="lang-tab" type="button" role="tab" aria-selected="false" data-lang="hi">हिंदी</button>
+        <button class="lang-tab" type="button" role="tab" aria-selected="false" data-lang="mr">मराठी</button>
+      </div>
+      <div class="topbar-credit-pill" data-i18n="topbarCredit">Project by Arya Kaithal &amp; Yash Telgave</div>
+    </div>
+    <div class="lang-topbar-accent" aria-hidden="true"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- HERO / ABOVE-THE-FOLD SECTION -->
+    <section class="hero-canvas" id="top">
+      <div class="hero-bg-bottom-band" aria-hidden="true"></div>
+      <div class="sparkle-watermark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none">
+          <path d="M18 2C18.6 11.5 24.5 17.4 34 18C24.5 18.6 18.6 24.5 18 34C17.4 24.5 11.5 18.6 2 18C11.5 17.4 17.4 11.5 18 2Z" fill="rgba(255,255,255,0.85)" />
+        </svg>
+      </div>
+
+      <div class="container hero-container">
+        <!-- TOP NAVIGATION BAR -->
+        <header class="navbar" id="navbar">
+          <a href="#top" class="brand-lockup" aria-label="Axis3D Geometry Home">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 44 40" fill="none">
+                <defs>
+                  <linearGradient id="brandGrad" x1="4" y1="4" x2="40" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#27B09E" />
+                    <stop offset="100%" stop-color="#198395" />
+                  </linearGradient>
+                </defs>
+                <path d="M22 3L38 12V28L22 37L6 28V12L22 3Z" fill="url(#brandGrad)" />
+                <path d="M22 20V37M22 20L38 12M22 20L6 12" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="22" cy="20" r="2.6" fill="#FFFFFF" />
+                <path d="M9 22H14.5L17.5 16.5L21 25L24.5 18L27.5 22H35" stroke="rgba(255,255,255,0.85)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Axis3D</span>
+              <span class="brand-sub" data-i18n="brandSub">Geometry</span>
+            </span>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="#concepts" class="nav-link" data-i18n="navVision">Our Vision</a>
+            <a href="#lab" class="nav-link" data-i18n="navLab">3D Lab</a>
+            <a href="#formulas" class="nav-link" data-i18n="navFormulas">Formulas</a>
+            <a href="#practice" class="nav-link" data-i18n="navPractice">Practice</a>
+            <a href="#credits" class="nav-link" data-i18n="navRating">Rate &amp; Credits</a>
+          </nav>
+
+          <div class="nav-actions">
+            <a href="#lab" class="btn-primary-pill nav-cta" data-i18n="navCta">Launch 3D Sandbox</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+          <a href="#concepts" class="mobile-drawer-link" data-i18n="navVision">Our Vision</a>
+          <a href="#lab" class="mobile-drawer-link" data-i18n="navLab">3D Lab</a>
+          <a href="#formulas" class="mobile-drawer-link" data-i18n="navFormulas">Formulas</a>
+          <a href="#practice" class="mobile-drawer-link" data-i18n="navPractice">Practice</a>
+          <a href="#credits" class="mobile-drawer-link" data-i18n="navRating">Rate &amp; Credits</a>
+          <a href="#lab" class="btn-primary-pill mobile-drawer-cta" data-i18n="navCta">Launch 3D Sandbox</a>
+        </div>
+
+        <!-- STARTING PROJECT CREDITS BANNER -->
+        <div class="start-credits-bar" aria-label="Project Credits">
+          <div class="start-credit-item">
+            <span class="start-credit-label" data-i18n="creditProjectMode">Project Made By</span>
+            <strong class="start-credit-val">Arya Kaithal &amp; Yash Telgave</strong>
+          </div>
+          <div class="start-credit-divider" aria-hidden="true"></div>
+          <div class="start-credit-item">
+            <span class="start-credit-label" data-i18n="creditCreators">Creators</span>
+            <strong class="start-credit-val">Arya Kaithal &amp; Yash Telgave</strong>
+          </div>
+          <div class="start-credit-divider" aria-hidden="true"></div>
+          <div class="start-credit-item">
+            <span class="start-credit-label" data-i18n="creditHoster">Hosted By (Hoster)</span>
+            <strong class="start-credit-val">Arya Kaithal</strong>
+          </div>
+          <a href="#credits" class="start-credit-rate-link">
+            <span>★</span>
+            <span data-i18n="navRating">Rate &amp; Credits</span>
+          </a>
+        </div>
+
+        <!-- 3-COLUMN ASYMMETRIC HERO GRID -->
+        <div class="hero-grid">
+          <!-- LEFT COLUMN -->
+          <div class="hero-left">
+            <div class="hero-pill-badge">
+              <svg class="pill-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 2V10M10 10L17 14.5M10 10L3 14.5" stroke="#1E4B6E" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="10" cy="10" r="2.2" fill="#2879C0" />
+              </svg>
+              <span data-i18n="heroBadge">Spatial Analytics</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="hero-title-row">
+                <span data-i18n="heroTitle1">MASTER</span>
+                <span class="hero-inline-icon" aria-hidden="true">
+                  <svg viewBox="0 0 52 44" fill="none">
+                    <path d="M26 5L35 10V20L26 25L17 20V10L26 5Z" fill="#1F2937" />
+                    <path d="M26 15V25M26 15L35 10M26 15L17 10" stroke="#D7E8F5" stroke-width="1.6" stroke-linecap="round" />
+                    <path d="M8 22C8 30 12 35 19 38L21 32C16 29 14 25 14 20" stroke="#1F2937" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M44 22C44 30 40 35 33 38L31 32C36 29 38 25 38 20" stroke="#1F2937" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </span>
+              <span class="hero-title-row hero-title-overlap" data-i18n="heroTitle2">3D SPACE</span>
+              <span class="hero-title-row" data-i18n="heroTitle3">NOW</span>
+            </h1>
+
+            <p class="hero-description" data-i18n="heroDesc">
+              Axis3D delivers intuitive interactive coordinate models and precision analytical geometry tools, connecting you to vectors, planes, and spatial surfaces.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#formulas" class="btn-primary-pill" data-i18n="heroCta">Discover Formulas</a>
+              <a href="#lab" class="btn-circle-arrow btn-circle-white" aria-label="Open interactive 3D Lab">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- CENTER COLUMN: Tall White Capsule + 2 Bottom Stat Chips -->
+          <div class="hero-center">
+            <div class="hero-capsule" id="heroCapsule">
+              <canvas id="hero3dCanvas" aria-label="Interactive 3D Coordinate Geometry Space"></canvas>
+              <div class="capsule-hud">
+                <span class="capsule-coord" id="heroCoordReadout">P(3, 4, 2)</span>
+                <span class="capsule-hint" data-i18n="dragOrbit">Drag to orbit</span>
+              </div>
+            </div>
+
+            <div class="center-stat-chips">
+              <div class="stat-chip">
+                <span class="stat-chip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3L21 7.5L12 12L3 7.5L12 3Z" fill="#1F3A52" />
+                    <path d="M6 10.5V15.5C6 17.2 8.7 19 12 19C15.3 19 18 17.2 18 15.5V10.5" stroke="#1F3A52" stroke-width="1.7" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="stat-chip-text">
+                  <strong data-i18n="chipOctantsTitle">8 Zones</strong>
+                  <span data-i18n="chipOctantsSub">Spatial Octants</span>
+                </div>
+              </div>
+
+              <div class="stat-chip">
+                <span class="stat-chip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" fill="#1F3A52" />
+                    <path d="M12 12V6.5M12 12L16.5 14.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="stat-chip-text">
+                  <strong data-i18n="chipAxisTitle">3-Axis</strong>
+                  <span data-i18n="chipAxisSub">X, Y, Z Precision</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Top Bento Stats Cluster + Featured Panel -->
+          <div class="hero-right">
+            <div class="bento-stats">
+              <div class="bento-tile bento-tile-tall">
+                <div class="bento-tall-label">
+                  <strong>3D</strong>
+                  <span data-i18n="bentoAtlas">ATLAS</span>
+                </div>
+                <div class="bento-trophy" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <defs>
+                      <linearGradient id="trophyGrad" x1="8" y1="6" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#2FA6B2" />
+                        <stop offset="100%" stop-color="#1E5F8A" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M12 8H28V17C28 21.4 24.4 25 20 25C15.6 25 12 21.4 12 17V8Z" fill="url(#trophyGrad)" />
+                    <path d="M12 11H7.5C7.5 15 9.5 17.5 12 18M28 11H32.5C32.5 15 30.5 17.5 28 18" stroke="#2B8A9E" stroke-width="2" stroke-linecap="round" />
+                    <path d="M20 25V31M14 33H26" stroke="#1E5F8A" stroke-width="2.6" stroke-linecap="round" />
+                    <circle cx="20" cy="15.5" r="2.8" fill="#FFFFFF" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="bento-tile">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3V21M7 7C9.5 5 14.5 5 17 7M8 12C10 10.5 14 10.5 16 12M9.5 16.5C11 15.5 13 15.5 14.5 16.5" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" />
+                    <circle cx="12" cy="4.5" r="1.8" fill="#1F2937" />
+                  </svg>
+                </span>
+                <div class="bento-copy">
+                  <strong>12+</strong>
+                  <span data-i18n="bentoTheorems">Core Theorems</span>
+                </div>
+              </div>
+
+              <div class="bento-tile">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="7" width="16" height="12" rx="2.5" fill="#1F2937" />
+                    <path d="M9 7V5.5C9 4.7 9.7 4 10.5 4H13.5C14.3 4 15 4.7 15 5.5V7" stroke="#1F2937" stroke-width="1.7" />
+                    <path d="M12 10.5V15.5M9.5 13H14.5" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="bento-copy">
+                  <strong data-i18n="bentoLabTitle">3D Lab</strong>
+                  <span data-i18n="bentoLabSub">Live Plotter</span>
+                </div>
+              </div>
+
+              <div class="bento-tile">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 4L20 9L12 14L4 9L12 4Z" fill="#1F2937" />
+                    <path d="M4 14L12 19L20 14" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div class="bento-copy">
+                  <strong>300+</strong>
+                  <span data-i18n="bentoProofs">Vector Proofs</span>
+                </div>
+              </div>
+
+              <div class="bento-tile">
+                <span class="bento-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 4L19 8V16L12 20L5 16V8L12 4Z" stroke="#1F2937" stroke-width="1.8" />
+                    <circle cx="12" cy="12" r="2.5" fill="#1F2937" />
+                  </svg>
+                </span>
+                <div class="bento-copy">
+                  <strong>60fps</strong>
+                  <span data-i18n="bentoMesh">Interactive Mesh</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="#lab" class="featured-organ-card" data-mode="vectors" aria-label="Explore Vectors & Planes in 3D Lab">
+              <div class="featured-concave-bg" aria-hidden="true">
+                <svg viewBox="0 0 380 350" preserveAspectRatio="none">
+                  <path d="M 38 0 H 356 Q 380 0 380 24 V 326 Q 380 350 356 350 H 24 Q 0 350 6 322 C 34 252 38 175 16 74 C 10 42 18 0 38 0 Z" fill="rgba(241, 246, 251, 0.88)" />
+                </svg>
+              </div>
+              <div class="featured-visual">
+                <canvas class="mini-3d-canvas" data-shape="vector-plane" width="280" height="260" aria-hidden="true"></canvas>
+              </div>
+              <h2 class="featured-card-title" data-i18n="cardVectors">Vectors &amp; Planes</h2>
+            </a>
+          </div>
+        </div>
+
+        <!-- BOTTOM 3-CARD SPECIALTY ROW -->
+        <div class="specialty-row">
+          <a href="#lab" class="specialty-card specialty-card-light" data-mode="distance">
+            <div class="specialty-visual">
+              <canvas class="mini-3d-canvas" data-shape="distance-line" width="160" height="150" aria-hidden="true"></canvas>
+            </div>
+            <div class="specialty-content">
+              <span class="btn-circle-arrow btn-circle-muted" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3 data-i18n-html="cardDistance">Distance &amp;<br />Lines</h3>
+            </div>
+          </a>
+
+          <a href="#lab" class="specialty-card specialty-card-light" data-mode="sphere">
+            <div class="specialty-visual">
+              <canvas class="mini-3d-canvas" data-shape="sphere-octant" width="160" height="150" aria-hidden="true"></canvas>
+            </div>
+            <div class="specialty-content">
+              <span class="btn-circle-arrow btn-circle-mint" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3 data-i18n-html="cardSpheres">Spheres &amp;<br />Octants</h3>
+            </div>
+          </a>
+
+          <a href="#lab" class="specialty-card specialty-card-steel" data-mode="planes">
+            <div class="specialty-visual">
+              <canvas class="mini-3d-canvas" data-shape="intersect-planes" width="160" height="150" aria-hidden="true"></canvas>
+            </div>
+            <div class="specialty-content">
+              <span class="btn-circle-arrow btn-circle-white" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3 data-i18n-html="cardPlanes">Planes &amp;<br />Angles</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CORE CONCEPTS OVERVIEW -->
+    <section class="section-band section-concepts" id="concepts">
+      <div class="container">
+        <div class="section-header">
+          <div class="hero-pill-badge">
+            <span class="badge-dot"></span>
+            <span data-i18n="conceptsBadge">Foundation of 3D Space</span>
+          </div>
+          <h2 class="section-title" data-i18n="conceptsTitle">How Three Axes Define Every Point</h2>
+          <p class="section-subtitle" data-i18n="conceptsSub">
+            Three mutually perpendicular axes — X (width), Y (height), and Z (depth) — meet at the origin O(0, 0, 0) and divide space into eight distinct octants.
+          </p>
+        </div>
+
+        <div class="octant-grid" id="octantGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE 3D COORDINATE LAB -->
+    <section class="section-band section-lab" id="lab">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <div class="hero-pill-badge">
+              <span class="badge-dot"></span>
+              <span data-i18n="labBadge">Interactive 3D Lab</span>
+            </div>
+            <h2 class="section-title" data-i18n="labTitle">Visualize &amp; Compute in Real Time</h2>
+          </div>
+          <div class="lab-mode-tabs" role="tablist" aria-label="3D Geometry Modes">
+            <button class="mode-tab active" type="button" role="tab" aria-selected="true" data-mode="vectors" data-i18n="tabVectors">Vectors &amp; Points</button>
+            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="distance" data-i18n="tabDistance">Distance &amp; Lines</button>
+            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="planes" data-i18n="tabPlanes">Planes &amp; Angles</button>
+            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="sphere" data-i18n="tabSphere">Spheres &amp; Octants</button>
+          </div>
+        </div>
+
+        <div class="lab-workspace">
+          <div class="lab-viewport-card">
+            <div class="lab-viewport-bar">
+              <div class="viewport-badges">
+                <span class="axis-tag axis-x" data-i18n="axisX">X-Axis</span>
+                <span class="axis-tag axis-y" data-i18n="axisY">Y-Axis</span>
+                <span class="axis-tag axis-z" data-i18n="axisZ">Z-Axis</span>
+              </div>
+              <div class="viewport-actions">
+                <button class="btn-ghost-sm" id="zoomInBtn" type="button" aria-label="Zoom in">+</button>
+                <button class="btn-ghost-sm" id="zoomOutBtn" type="button" aria-label="Zoom out">−</button>
+                <button class="btn-ghost-sm" id="resetViewBtn" type="button" data-i18n="resetView">Reset View</button>
+                <button class="btn-ghost-sm" id="toggleSpinBtn" type="button">Auto-Rotate: On</button>
+              </div>
+            </div>
+            <div class="lab-canvas-wrap">
+              <canvas id="lab3dCanvas" aria-label="Interactive 3D Geometry Plotter"></canvas>
+              <div class="canvas-gesture-tip" data-i18n="gestureTip">Drag to orbit • Scroll or pinch to zoom</div>
+            </div>
+          </div>
+
+          <div class="lab-controls-card">
+            <div class="controls-panel" id="labControlsBody"></div>
+            <div class="live-readouts" id="labReadouts"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FORMULA REFERENCE BENTO -->
+    <section class="section-band section-formulas" id="formulas">
+      <div class="container">
+        <div class="section-header">
+          <div class="hero-pill-badge">
+            <span class="badge-dot"></span>
+            <span data-i18n="formulasBadge">Analytical Reference</span>
+          </div>
+          <h2 class="section-title" data-i18n="formulasTitle">Essential 3D Coordinate Formulas</h2>
+          <p class="section-subtitle" data-i18n="formulasSub">
+            Every core theorem from Euclidean distance to plane intersections, formatted for quick mastery on desktop and mobile.
+          </p>
+        </div>
+
+        <div class="formula-grid">
+          <article class="formula-card">
+            <div class="formula-card-top">
+              <span class="formula-tag" data-i18n="f1Tag">Distance</span>
+              <span class="formula-badge-num">01</span>
+            </div>
+            <h3 data-i18n="f1Title">Distance Between Two Points</h3>
+            <div class="formula-math">d = √[(x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²]</div>
+            <p data-i18n="f1Desc">Measures the straight-line Euclidean length between P(x₁, y₁, z₁) and Q(x₂, y₂, z₂) across all three spatial dimensions.</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-card-top">
+              <span class="formula-tag" data-i18n="f2Tag">Division</span>
+              <span class="formula-badge-num">02</span>
+            </div>
+            <h3 data-i18n="f2Title">Section &amp; Midpoint Formula</h3>
+            <div class="formula-math">R = ((mx₂ + nx₁)/(m+n), (my₂ + ny₁)/(m+n), (mz₂ + nz₁)/(m+n))</div>
+            <p data-i18n="f2Desc">Finds point R dividing segment PQ internally in ratio m : n. When m = n = 1, it yields the midpoint M.</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-card-top">
+              <span class="formula-tag" data-i18n="f3Tag">Orientation</span>
+              <span class="formula-badge-num">03</span>
+            </div>
+            <h3 data-i18n="f3Title">Direction Cosines &amp; Identity</h3>
+            <div class="formula-math">l = cos α,  m = cos β,  n = cos γ  |  l² + m² + n² = 1</div>
+            <p data-i18n="f3Desc">Cosines of angles made by a directed vector with +X, +Y, and +Z axes uniquely specify its 3D direction.</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-card-top">
+              <span class="formula-tag" data-i18n="f4Tag">Lines</span>
+              <span class="formula-badge-num">04</span>
+            </div>
+            <h3 data-i18n="f4Title">Symmetric Line Equation</h3>
+            <div class="formula-math">(x − x₁)/a = (y − y₁)/b = (z − z₁)/c</div>
+            <p data-i18n="f4Desc">Defines a 3D line passing through (x₁, y₁, z₁) parallel to direction ratios ⟨a, b, c⟩.</p>
+          </article>
+
+          <article class="formula-card formula-card-accent">
+            <div class="formula-card-top">
+              <span class="formula-tag" data-i18n="f5Tag">Planes</span>
+              <span class="formula-badge-num">05</span>
+            </div>
+            <h3 data-i18n="f5Title">General Equation of a Plane</h3>
+            <div class="formula-math">Ax + By + Cz + D = 0</div>
+            <p data-i18n-html="f5Desc">Represents a flat 2D surface in 3D space whose normal vector is <span class="vec-sym">n</span> = A<span class="vec-hat">i</span> + B<span class="vec-hat">j</span> + C<span class="vec-hat">k</span>.</p>
+          </article>
+
+          <article class="formula-card">
+            <div class="formula-card-top">
+              <span class="formula-tag" data-i18n="f6Tag">Spheres</span>
+              <span class="formula-badge-num">06</span>
+            </div>
+            <h3 data-i18n="f6Title">Standard Equation of a Sphere</h3>
+            <div class="formula-math">(x − h)² + (y − k)² + (z − l)² = r²</div>
+            <p data-i18n="f6Desc">Locus of all points in 3D space at fixed radius r from center C(h, k, l).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE PRACTICE QUIZ -->
+    <section class="section-band section-practice" id="practice">
+      <div class="container">
+        <div class="practice-shell">
+          <div class="practice-intro">
+            <div class="hero-pill-badge">
+              <span class="badge-dot"></span>
+              <span data-i18n="quizBadge">Quick Check</span>
+            </div>
+            <h2 class="section-title" data-i18n="quizTitle">Test Your 3D Intuition</h2>
+            <p class="section-subtitle" data-i18n="quizSub">
+              Solve bite-sized coordinate geometry problems to sharpen your spatial reasoning.
+            </p>
+            <div class="quiz-score-box">
+              <span data-i18n="quizScoreLabel">Score</span>
+              <strong id="quizScore">0 / 0</strong>
+            </div>
+          </div>
+
+          <div class="quiz-card" id="quizCard">
+            <div class="quiz-progress" id="quizProgress">Question 1 of 4</div>
+            <h3 class="quiz-question" id="quizQuestion">Loading question...</h3>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+            <div class="quiz-footer">
+              <button class="btn-primary-pill" id="nextQuestionBtn" type="button" disabled>Next Question</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 5-STAR RATING SYSTEM & CREATOR/HOSTER CREDITS -->
+    <section class="section-band section-credits" id="credits">
+      <div class="container">
+        <div class="credits-rating-grid">
+          <!-- 5-Star Interactive Rating System -->
+          <div class="rating-card">
+            <div class="hero-pill-badge">
+              <span class="badge-dot"></span>
+              <span data-i18n="ratingBadge">Community Feedback</span>
+            </div>
+            <h2 class="rating-title" data-i18n="ratingTitle">Rate This 3D Geometry Project</h2>
+            <p class="rating-sub" data-i18n="ratingSub">Tap a star to share your 5-star rating for this interactive learning experience.</p>
+
+            <div class="rating-summary">
+              <div class="rating-avg-num" id="ratingAvgNum">4.9</div>
+              <div class="rating-avg-meta">
+                <div class="rating-static-stars" id="ratingStaticStars" aria-hidden="true">★★★★★</div>
+                <span id="ratingCountText">Based on 24 ratings</span>
+              </div>
+            </div>
+
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Rate from 1 to 5 stars">
+              <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+              <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+              <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+              <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+              <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+            </div>
+
+            <div class="rating-feedback-row">
+              <input type="text" id="ratingCommentInput" class="rating-input" placeholder="Optional quick feedback..." data-i18n-placeholder="ratingPlaceholder" maxlength="140" />
+              <button type="button" id="submitRatingBtn" class="btn-primary-pill" data-i18n="ratingSubmit">Submit Rating</button>
+            </div>
+            <div class="rating-status" id="ratingStatus" aria-live="polite"></div>
+          </div>
+
+          <!-- Creator & Hoster Credits Card -->
+          <div class="creators-card">
+            <div class="credits-header-badge">
+              <span data-i18n="creditsBadge">Project Credits</span>
+            </div>
+            <h2 class="creators-title" data-i18n="creditsTitle">Built &amp; Hosted With Precision</h2>
+
+            <div class="credit-items">
+              <div class="credit-item">
+                <span class="credit-label" data-i18n="creditProjectMode">Project Made By</span>
+                <strong class="credit-value">Arya Kaithal &amp; Yash Telgave</strong>
+              </div>
+              <div class="credit-item">
+                <span class="credit-label" data-i18n="creditCreators">Creators</span>
+                <strong class="credit-value">Arya Kaithal &amp; Yash Telgave</strong>
+              </div>
+              <div class="credit-item">
+                <span class="credit-label" data-i18n="creditHoster">Hosted By (Hoster)</span>
+                <strong class="credit-value">Arya Kaithal</strong>
+              </div>
+            </div>
+
+            <p class="creators-note" data-i18n="creditsNote">
+              Available in English, हिंदी (Hindi), and मराठी (Marathi) for desktop and mobile learners.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-name">Axis3D</span>
+          <span class="footer-tagline" data-i18n="footerCredit">
+            Project made by Arya Kaithal &amp; Yash Telgave • Hosted by Arya Kaithal
+          </span>
+        </div>
+        <div class="footer-links">
+          <a href="#top" data-i18n="footerHome">Home</a>
+          <a href="#concepts" data-i18n="footerOctants">Octants</a>
+          <a href="#lab" data-i18n="navLab">3D Lab</a>
+          <a href="#formulas" data-i18n="navFormulas">Formulas</a>
+          <a href="#credits" data-i18n="navRating">Rate &amp; Credits</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
